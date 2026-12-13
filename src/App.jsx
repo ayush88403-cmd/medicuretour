@@ -6,6 +6,7 @@ import { CmsProvider } from '@/context/CmsContext';
 import { useHomepageContent } from '@/hooks/useHomepageContent';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import ErrorBoundary from '@/components/common/ErrorBoundary';
 import Home from '@/pages/Home';
 
 const InfoPage = lazy(() => import('@/pages/InfoPage'));
@@ -107,7 +108,8 @@ function AppRoutes() {
   return (
     <>
       <ScrollToTop />
-      <Suspense fallback={null}>
+      <ErrorBoundary>
+        <Suspense fallback={null}>
         <Routes>
           {/* Preserved Homepage & Shared Info Routes */}
           <Route
@@ -180,7 +182,8 @@ function AppRoutes() {
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </Suspense>
+        </Suspense>
+      </ErrorBoundary>
     </>
   );
 }

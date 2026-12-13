@@ -8,7 +8,13 @@ import SmartImage from '@/components/common/SmartImage';
 
 export default function MedicalTravelAssistancePage() {
   const { cms, resolveMedia } = useCms();
-  const { medicalTravelHighlights, travelSupportBanner } = cms.medical.pageConfig;
+  const { medicalTravelHighlights, landing } = cms.medical.pageConfig;
+  const travelSupportBanner = landing?.travelSupportBanner || {
+    eyebrow: 'CONNECTED TRAVEL & RECOVERY SUPPORT',
+    title: 'Travel Arrangements Built Around Your Clinical Schedule',
+    description:
+      'Hospital-adjacent stays, airport transfers, local commutes, recovery support, and physician-approved leisure after recovery.',
+  };
 
   return (
     <MedicalLayout>
