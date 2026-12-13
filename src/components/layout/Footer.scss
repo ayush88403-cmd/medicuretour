@@ -1,0 +1,86 @@
+.site-footer {
+  background: #070c15;
+  border-top: 1px solid $color-border-subtle;
+  padding: 64px 0 28px;
+  color: $color-text-secondary;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.15fr;
+    gap: 40px;
+    padding-bottom: 44px;
+    border-bottom: 1px solid $color-border-subtle;
+
+    @include respond-below($bp-desktop) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-below($bp-mobile) {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+
+  &__summary {
+    margin-top: 16px;
+    max-width: 340px;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: $color-text-muted;
+  }
+
+  &__heading {
+    font-family: $font-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: $color-gold-light;
+    margin-bottom: 14px;
+  }
+
+  &__links,
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 0.87rem;
+    color: $color-text-muted;
+
+    a:hover {
+      color: $color-gold-light;
+    }
+  }
+
+  &__btn {
+    margin-top: 16px;
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 18px;
+    border-radius: $radius-pill;
+    border: 1px solid rgba(229, 195, 132, 0.45);
+    color: $color-gold-light;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: all 0.25s $ease-premium;
+
+    &:hover {
+      background: $color-gold;
+      color: $color-gold-dark;
+      border-color: $color-gold;
+    }
+  }
+
+  &__bottom {
+    padding-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: $color-text-muted;
+  }
+
+  &__cms-note {
+    opacity: 0.72;
+  }
+}

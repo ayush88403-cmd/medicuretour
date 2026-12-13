@@ -1,0 +1,215 @@
+.service-details {
+  background: linear-gradient(180deg, #090f1a 0%, #0d1626 100%);
+  padding: 84px 0 88px;
+  border-top: 1px solid $color-border-subtle;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s $ease-premium, transform 0.6s $ease-premium;
+
+  &--visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  &__intro {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 42px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: $color-gold;
+    text-transform: uppercase;
+  }
+
+  &__heading {
+    font-family: $font-serif;
+    font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: $color-text-primary;
+  }
+
+  &__sub {
+    color: $color-text-muted;
+    font-size: 0.96rem;
+    max-width: 54ch;
+  }
+
+  &__tabs {
+    margin-top: 14px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px;
+    border-radius: $radius-pill;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid $color-border-subtle;
+  }
+
+  &__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: $radius-pill;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: $color-text-muted;
+    transition: all 0.25s $ease-premium;
+
+    &:hover {
+      color: $color-text-primary;
+    }
+
+    &--active {
+      background: linear-gradient(135deg, $color-gold-light 0%, $color-gold 100%);
+      color: $color-gold-dark;
+      font-weight: 600;
+      box-shadow: $shadow-gold-glow;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 18px;
+  }
+
+  &__card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px;
+    border-radius: $radius-md;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid $color-border-subtle;
+    transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+
+    &:hover {
+      border-color: rgba(229, 195, 132, 0.42);
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateY(-2px);
+    }
+  }
+
+  &__card-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(229, 195, 132, 0.12);
+    border: 1px solid rgba(229, 195, 132, 0.28);
+    color: $color-gold-light;
+  }
+
+  &__card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: $color-text-primary;
+    margin-bottom: 5px;
+  }
+
+  &__card-desc {
+    font-size: 0.86rem;
+    color: $color-text-muted;
+    line-height: 1.5;
+  }
+
+  &__destinations {
+    margin-top: 68px;
+    padding-top: 56px;
+    border-top: 1px solid $color-border-subtle;
+  }
+
+  &__dest-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  &__dest-heading {
+    margin-top: 6px;
+    font-family: $font-serif;
+    font-size: clamp(1.55rem, 2.4vw, 2.1rem);
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  &__inquire-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: $radius-pill;
+    border: 1px solid rgba(229, 195, 132, 0.55);
+    color: $color-gold-light;
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition: all 0.25s $ease-premium;
+
+    &:hover {
+      background: $color-gold;
+      color: $color-gold-dark;
+      border-color: $color-gold;
+    }
+  }
+
+  &__dest-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+
+    @include respond-below($bp-desktop) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond-below($bp-mobile) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__dest-card {
+    padding: 22px;
+    border-radius: $radius-md;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid $color-border-subtle;
+
+    h4 {
+      font-family: $font-serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: $color-text-primary;
+      margin: 10px 0 6px;
+    }
+
+    p {
+      font-size: 0.85rem;
+      color: $color-text-muted;
+      line-height: 1.55;
+    }
+  }
+
+  &__dest-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: $color-gold-light;
+  }
+}

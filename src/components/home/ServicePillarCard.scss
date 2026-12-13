@@ -1,0 +1,157 @@
+.pillar-card {
+  position: relative;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: $shadow-panel;
+  min-height: 356px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  isolation: isolate;
+  transition: border-color 0.35s $ease-premium, box-shadow 0.35s $ease-premium;
+
+  &:hover {
+    border-color: rgba(229, 195, 132, 0.6);
+    box-shadow: $shadow-panel-hover;
+
+    .pillar-card__bg {
+      transform: scale(1.06);
+    }
+  }
+
+  &__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  &__bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.75s $ease-premium;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 18, 30, 0.42) 0%,
+      rgba(10, 18, 30, 0.64) 48%,
+      rgba(8, 14, 24, 0.88) 100%
+    );
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    padding: 32px 28px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+    justify-content: space-between;
+    gap: 12px;
+
+    @include respond-below($bp-mobile) {
+      padding: 26px 20px 24px;
+    }
+  }
+
+  &__icon-wrap {
+    color: $color-text-primary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
+  }
+
+  &__title {
+    font-family: $font-serif;
+    font-size: clamp(1.65rem, 2.2vw, 2.05rem);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: $color-text-primary;
+    line-height: 1.15;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  &__desc {
+    font-size: 0.94rem;
+    color: $color-text-secondary;
+    max-width: 34ch;
+    line-height: 1.45;
+  }
+
+  &__features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 4px 0 6px;
+    max-width: 440px;
+  }
+
+  &__feature-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: $radius-pill;
+    background: rgba(11, 18, 30, 0.54);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(6px);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.25;
+
+    svg {
+      color: $color-gold-light;
+      flex-shrink: 0;
+    }
+  }
+
+  &__cta {
+    margin-top: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 24px;
+    border-radius: $radius-pill;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: all 0.28s $ease-premium;
+
+    &--outline {
+      color: $color-text-primary;
+      background: rgba(12, 20, 32, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(6px);
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.16);
+        border-color: $color-text-primary;
+        transform: translateY(-1px);
+      }
+    }
+
+    &--gold {
+      color: $color-gold-dark;
+      background: linear-gradient(135deg, $color-gold-light 0%, $color-gold 55%, $color-gold-rich 100%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: $shadow-gold-glow;
+
+      &:hover {
+        filter: brightness(1.06);
+        transform: translateY(-1px);
+        box-shadow: 0 14px 32px rgba(229, 195, 132, 0.4);
+      }
+    }
+  }
+}

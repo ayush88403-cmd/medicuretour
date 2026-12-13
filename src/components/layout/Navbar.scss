@@ -1,0 +1,232 @@
+.site-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: $navbar-height;
+  z-index: 50;
+  transition: background-color 0.35s $ease-premium,
+    border-color 0.35s $ease-premium,
+    backdrop-filter 0.35s $ease-premium;
+  border-bottom: 1px solid transparent;
+
+  &--solid {
+    background: rgba(11, 18, 30, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: $color-border-subtle;
+  }
+
+  &__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  &__nav {
+    @include respond-below(980px) {
+      display: none;
+    }
+  }
+
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  &__item {
+    position: relative;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: $color-text-secondary;
+    padding: 6px 2px;
+    position: relative;
+    transition: color 0.25s ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1.5px;
+      background-color: $color-gold;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s $ease-premium;
+    }
+
+    &:hover,
+    &--active {
+      color: $color-gold-light;
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  &__chevron {
+    transition: transform 0.2s ease;
+
+    &--open {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    min-width: 230px;
+    padding: 8px;
+    border-radius: $radius-md;
+    @include glass-surface(rgba(12, 20, 34, 0.94), 16px);
+    box-shadow: $shadow-panel;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    // Invisible hover bridge so moving mouse down doesn't close menu
+    &::before {
+      content: '';
+      position: absolute;
+      top: -12px;
+      left: 0;
+      width: 100%;
+      height: 12px;
+    }
+  }
+
+  &__dropdown-link {
+    display: block;
+    padding: 10px 14px;
+    border-radius: $radius-sm;
+    font-size: 0.85rem;
+    color: $color-text-secondary;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background-color: rgba(229, 195, 132, 0.14);
+      color: $color-gold-light;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: $radius-pill;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: $color-text-primary;
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(8px);
+    transition: all 0.25s $ease-premium;
+
+    &:hover {
+      border-color: $color-gold;
+      background: rgba(229, 195, 132, 0.16);
+      color: $color-gold-light;
+    }
+
+    @include respond-below($bp-mobile) {
+      display: none;
+    }
+  }
+
+  &__burger {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-sm;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid $color-border-subtle;
+    color: $color-text-primary;
+
+    @include respond-below(980px) {
+      display: inline-flex;
+    }
+  }
+
+  &__mobile {
+    position: fixed;
+    top: $navbar-height;
+    left: 0;
+    width: 100%;
+    max-height: calc(100vh - #{$navbar-height});
+    overflow-y: auto;
+    padding: 20px 24px 28px;
+    background: rgba(11, 18, 30, 0.96);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid $color-border-subtle;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__mobile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__mobile-link {
+    display: block;
+    font-size: 1rem;
+    font-weight: 500;
+    color: $color-text-primary;
+    padding: 6px 0;
+  }
+
+  &__mobile-sublist {
+    margin-top: 4px;
+    padding-left: 14px;
+    border-left: 1px solid $color-border-subtle;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__mobile-sublink {
+    display: block;
+    font-size: 0.88rem;
+    color: $color-text-muted;
+    padding: 4px 0;
+
+    &:hover {
+      color: $color-gold-light;
+    }
+  }
+
+  &__mobile-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: $radius-pill;
+    background: $color-gold;
+    color: $color-gold-dark;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+}

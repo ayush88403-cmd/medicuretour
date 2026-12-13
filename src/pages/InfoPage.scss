@@ -1,0 +1,100 @@
+.info-page {
+  min-height: calc(100vh - 180px);
+  padding: calc(#{$navbar-height} + 68px) 0 88px;
+  background: radial-gradient(circle at top right, rgba(229, 195, 132, 0.08), transparent 45%),
+    $color-bg-deep;
+
+  &__inner {
+    max-width: 920px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  &__eyebrow {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: $color-gold;
+  }
+
+  &__title {
+    font-family: $font-serif;
+    font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.12;
+  }
+
+  &__body {
+    font-size: 1rem;
+    color: $color-text-secondary;
+    max-width: 66ch;
+    line-height: 1.7;
+  }
+
+  &__grid {
+    width: 100%;
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  &__card {
+    padding: 22px;
+    border-radius: $radius-md;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid $color-border-subtle;
+
+    span {
+      font-size: 0.74rem;
+      color: $color-gold-light;
+      font-weight: 500;
+    }
+
+    h2 {
+      font-family: $font-serif;
+      font-size: 1.4rem;
+      margin: 6px 0 8px;
+    }
+
+    p {
+      font-size: 0.86rem;
+      color: $color-text-muted;
+    }
+  }
+
+  &__actions {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  &__btn-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: $radius-pill;
+    background: linear-gradient(135deg, $color-gold-light 0%, $color-gold 100%);
+    color: $color-gold-dark;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  &__btn-outline {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 22px;
+    border-radius: $radius-pill;
+    border: 1px solid $color-border-glass;
+    font-size: 0.88rem;
+
+    &:hover {
+      border-color: $color-gold;
+      color: $color-gold-light;
+    }
+  }
+}
