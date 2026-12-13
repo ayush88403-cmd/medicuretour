@@ -36,6 +36,126 @@ export const MEDIA_DEFAULTS = [
     assignedTo: ['home.servicePillars.travel'],
   },
   {
+    id: 'media-med-hero-consultation',
+    title: 'Medical Hero — Physician & Patient Care Consultation',
+    folder: 'medical-hero',
+    url: 'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1600&q=85',
+    mobileUrl:
+      'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=960&q=80',
+    fallbackUrl:
+      'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1600&q=85',
+    alt: 'Physician speaking warmly with a patient during a clinical consultation',
+    attribution: 'Unsplash Stock Photography',
+    license: 'Unsplash License',
+    isPlaceholder: false,
+    assignedTo: ['medical.landing.hero', 'medical.enquiry.hero'],
+  },
+  {
+    id: 'media-med-digital-opinion',
+    title: 'Medical Opinion & Digital Case Review',
+    folder: 'medical-services',
+    url: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=85',
+    mobileUrl:
+      'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80',
+    fallbackUrl:
+      'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1200&q=85',
+    alt: 'Clinician reviewing patient records and medical opinion digitally',
+    attribution: 'Unsplash Stock Photography',
+    license: 'Unsplash License',
+    isPlaceholder: false,
+    assignedTo: ['medical.services.opinion', 'medical.process.review'],
+  },
+  {
+    id: 'media-med-clinical-team',
+    title: 'Clinical Team Coordination',
+    folder: 'medical-services',
+    url: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=85',
+    mobileUrl:
+      'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80',
+    fallbackUrl:
+      'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1200&q=85',
+    alt: 'Hospital clinical specialists coordinating treatment pathways',
+    attribution: 'Unsplash Stock Photography',
+    license: 'Unsplash License',
+    isPlaceholder: false,
+    assignedTo: ['medical.services.coordination', 'medical.treatments.cardiac'],
+  },
+  {
+    id: 'media-med-facility-suite',
+    title: 'Modern Clinical Treatment Suite',
+    folder: 'medical-services',
+    url: 'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1200&q=85',
+    mobileUrl:
+      'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=80',
+    fallbackUrl:
+      'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1200&q=85',
+    alt: 'Bright modern treatment and diagnostics suite in a medical facility',
+    attribution: 'Unsplash Stock Photography',
+    license: 'Unsplash License',
+    isPlaceholder: false,
+    assignedTo: ['medical.treatments.ortho', 'medical.treatments.spine'],
+  },
+  {
+    id: 'media-med-patient-bedside',
+    title: 'In-Person Patient Assistance & Recovery',
+    folder: 'medical-services',
+    url: 'https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=1200&q=85',
+    mobileUrl:
+      'https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=800&q=80',
+    fallbackUrl:
+      'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1200&q=85',
+    alt: 'Doctor checking on a recovering patient in a bright hospital room',
+    attribution: 'Unsplash Stock Photography',
+    license: 'Unsplash License',
+    isPlaceholder: false,
+    assignedTo: ['medical.services.patient-assistance', 'medical.process.treatment'],
+  },
+  {
+    id: 'media-med-diagnostics',
+    title: 'Clinical Stethoscope & Specialist Assessment',
+    folder: 'medical-services',
+    url: 'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=1200&q=85',
+    mobileUrl:
+      'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=800&q=80',
+    fallbackUrl:
+      'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=85',
+    alt: 'Healthcare specialist with stethoscope conducting medical evaluation',
+    attribution: 'Unsplash Stock Photography',
+    license: 'Unsplash License',
+    isPlaceholder: false,
+    assignedTo: ['medical.specialities.oncology', 'medical.treatments.onco'],
+  },
+  {
+    id: 'media-med-corridor',
+    title: 'Hospital Campus Interior (Generic Illustrative)',
+    folder: 'medical-facilities',
+    url: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1200&q=85',
+    mobileUrl:
+      'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80',
+    fallbackUrl:
+      'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=85',
+    alt: 'Modern hospital corridor (generic illustrative placeholder awaiting hospital-approved media)',
+    attribution: 'Unsplash Stock Photography',
+    license: 'Unsplash License',
+    isPlaceholder: true,
+    assignedTo: ['medical.hospitals.corridor'],
+  },
+  {
+    id: 'media-med-airport-visa',
+    title: 'International Arrival & Airport Transfers',
+    folder: 'medical-services',
+    url: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=85',
+    mobileUrl:
+      'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80',
+    fallbackUrl:
+      'https://images.unsplash.com/photo-1571586474585-eb06b013a79d?auto=format&fit=crop&w=1200&q=85',
+    alt: 'International air travel and airport coordination for arriving patients',
+    attribution: 'Unsplash Stock Photography',
+    license: 'Unsplash License',
+    isPlaceholder: false,
+    assignedTo: ['medical.services.visa', 'medical.services.airport', 'medical.process.travel'],
+  },
+  {
     id: 'media-panel-hospital',
     title: 'Modern Hospital Exterior (Generic Illustrative)',
     folder: 'medical-facilities',
@@ -48,7 +168,7 @@ export const MEDIA_DEFAULTS = [
     attribution: 'Unsplash Stock Photography',
     license: 'Unsplash License',
     isPlaceholder: true,
-    assignedTo: ['home.servicePillars.medical', 'medical.landing.hero'],
+    assignedTo: ['home.servicePillars.medical', 'medical.hospitals.sample-delhi'],
   },
   {
     id: 'media-medical-interior',
@@ -153,6 +273,6 @@ export const MEDIA_DEFAULTS = [
     attribution: 'Unsplash Stock Photography',
     license: 'Unsplash License',
     isPlaceholder: true,
-    assignedTo: ['hotels.suite'],
+    assignedTo: ['hotels.suite', 'medical.services.accommodation'],
   },
 ];

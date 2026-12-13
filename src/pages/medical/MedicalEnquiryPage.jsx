@@ -4,16 +4,18 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { CheckCircle2, Clock, Info, Lock, Upload } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Clock, Info, Lock, ShieldCheck, Upload } from 'lucide-react';
 import { useCms } from '@/context/CmsContext';
 import { submitMedicalEnquiry } from '@/services/cmsService';
 import MedicalLayout from '@/components/medical/MedicalLayout';
+import SmartImage from '@/components/common/SmartImage';
 import './MedicalEnquiryPage.scss';
 
 const medicalEnquirySchema = z.object({
   patientName: z.string().min(2, 'Please enter patient full name'),
   email: z.string().email('Please enter a valid email address'),
   country: z.string().min(2, 'Please enter country of residence'),
+  city: z.string().min(2, 'Please enter your city'),
   phone: z.string().min(6, 'Please enter a valid phone or WhatsApp number'),
   specialityId: z.string().optional(),
   treatmentId: z.string().optional(),
@@ -29,10 +31,12 @@ const medicalEnquirySchema = z.object({
 
 export default function MedicalEnquiryPage() {
   const [searchParams] = useSearchParams();
-  const { cms, updateCmsSection, isRemoteConnected } = useCms();
+  const { cms, resolveMedia, updateCmsSection, isRemoteConnected } = useCms();
 
-  const initialMode =
-    searchParams.get('mode') === 'guided' ? 'guided' : 'known';
+  const enquiryHero = cms.medical.pageConfig.enquiryHero;
+  const heroMedia = resolveMedia(enquiryHero.heroMediaId);
+
+  const initialMode = searchParams.get('mode') === 'guided' ? 'guided' : 'known';
   const [pathway, setPathway] = useState(initialMode);
   const [attachedFiles, setAttachedFiles] = useState([]);
   const [submittedResult, setSubmittedResult] = useState(null);
@@ -50,6 +54,7 @@ export default function MedicalEnquiryPage() {
       patientName: '',
       email: '',
       country: '',
+      city: '',
       phone: '',
       specialityId: searchParams.get('specialityId') || '',
       treatmentId: searchParams.get('treatmentId') || '',
@@ -111,7 +116,7 @@ export default function MedicalEnquiryPage() {
                 id: refId,
                 pathway,
                 patientName: values.patientName,
-                country: values.country,
+                country: `${values.city}, ${values.country}`,
                 email: values.email,
                 phone: values.phone,
                 specialityId: values.specialityId || '',
@@ -149,316 +154,370 @@ export default function MedicalEnquiryPage() {
         <title>Medical Enquiry | {cms.brand.name}</title>
       </Helmet>
 
-      <section className="med-section med-section--soft">
-        <div className="container">
-          <span className="med-eyebrow">PATIENT COORDINATION DESK</span>
-          <h1 className="med-title">Submit a Medical &amp; Travel Enquiry</h1>
-          <p className="med-subtitle">
-            Choose whether you already have a target treatment/hospital or want our coordination
-            team to help identify suitable options.
-          </p>
-
-          <div className="med-enquiry-switch" role="tablist" aria-label="Enquiry pathway">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={pathway === 'known'}
-              className={`med-enquiry-switch__btn ${
-                pathway === 'known' ? 'med-enquiry-switch__btn--active' : ''
-              }`}
-              onClick={() => setPathway('known')}
-            >
-              Option 1: I Know What Treatment I Need
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={pathway === 'guided'}
-              className={`med-enquiry-switch__btn ${
-                pathway === 'guided' ? 'med-enquiry-switch__btn--active' : ''
-              }`}
-              onClick={() => setPathway('guided')}
-            >
-              Option 2: Help Me Find a Hospital or Doctor
-            </button>
-          </div>
+      {/* Visually Rich Photographic Hero + Prominent Right-Side Medical Enquiry Form */}
+      <section className="med-enq-hero">
+        <div className="med-enq-hero__backdrop" aria-hidden="true">
+          <SmartImage
+            src={heroMedia.url}
+            fallbackSrc={heroMedia.fallbackUrl}
+            alt={heroMedia.alt}
+            className="med-enq-hero__bg-img"
+          />
+          <div className="med-enq-hero__scrim" />
         </div>
-      </section>
 
-      <section className="med-section">
-        <div className="container med-enquiry-layout">
-          {submittedResult ? (
-            <div className="med-card med-enquiry-success">
-              <CheckCircle2 size={44} color="#1b8a82" />
-              <h2>Medical Enquiry Received</h2>
-              <p>
-                Reference ID: <strong>{submittedResult.refId}</strong>
-              </p>
-              <p>
-                Our coordination team will review your information, liaise with relevant partner
-                hospitals, and share potential options and confirmed availability for your decision.
-              </p>
-              {!isRemoteConnected && (
-                <p className="med-enquiry-note">
-                  Preview note: Backend API (`VITE_API_BASE_URL`) is not connected yet, so this
-                  submission is visible in the local Admin CMS session preview without persistent
-                  server storage.
-                </p>
-              )}
-              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 8 }}>
-                <Link to="/services/medical-travel-logistics" className="med-btn med-btn--primary">
-                  Return to Medical Overview
-                </Link>
-                <Link to="/admin/enquiries" className="med-btn med-btn--outline">
-                  View in Admin CMS Preview
-                </Link>
+        <div className="container med-enq-hero__grid">
+          <div className="med-enq-hero__left">
+            <span className="med-eyebrow">{enquiryHero.eyebrow}</span>
+            <h1 className="med-enq-hero__title">{enquiryHero.title}</h1>
+            <p className="med-enq-hero__subtitle">{enquiryHero.subtitle}</p>
+
+            <div className="med-enq-hero__trust">
+              <div className="med-enq-hero__trust-item">
+                <ShieldCheck size={18} color="#1b8a82" />
+                <span>Coordinated directly with hospital international desks</span>
+              </div>
+              <div className="med-enq-hero__trust-item">
+                <Clock size={18} color="#0e5a9e" />
+                <span>Transparent agency-published waiting estimates</span>
+              </div>
+              <div className="med-enq-hero__trust-item">
+                <Lock size={18} color="#1b8a82" />
+                <span>Reports routed strictly to private medical storage</span>
               </div>
             </div>
-          ) : (
-            <form className="med-card med-enquiry-form" onSubmit={handleSubmit(onSubmit)} noValidate>
-              {pathway === 'known' ? (
-                <div className="med-enquiry-block">
-                  <h2>Selected Clinical Preferences</h2>
-                  <div className="med-enquiry-grid">
-                    <div className="med-field">
-                      <label htmlFor="specialityId">Speciality</label>
-                      <select id="specialityId" {...register('specialityId')}>
-                        <option value="">Select speciality (optional)</option>
-                        {cms.medical.specialities.map((s) => (
-                          <option key={s.id} value={s.id}>
-                            {s.name}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
 
-                    <div className="med-field">
-                      <label htmlFor="treatmentId">Treatment / Evaluation</label>
-                      <select id="treatmentId" {...register('treatmentId')}>
-                        <option value="">Select treatment (optional)</option>
-                        {cms.medical.treatments.map((t) => (
-                          <option key={t.id} value={t.id}>
-                            {t.name}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="med-field">
-                      <label htmlFor="hospitalId">Preferred Hospital</label>
-                      <select id="hospitalId" {...register('hospitalId')}>
-                        <option value="">Select hospital (optional)</option>
-                        {cms.medical.hospitals.map((h) => (
-                          <option key={h.id} value={h.id}>
-                            {h.name}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="med-field">
-                      <label htmlFor="doctorId">Preferred Doctor</label>
-                      <select id="doctorId" {...register('doctorId')}>
-                        <option value="">Select specialist (optional)</option>
-                        {cms.medical.doctors.map((d) => (
-                          <option key={d.id} value={d.id}>
-                            {d.name}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  {matchingWait && (
-                    <div className="med-wait-box" style={{ marginTop: 14 }}>
-                      <div className="med-wait-box__label">
-                        <Clock size={12} style={{ display: 'inline', marginRight: 4 }} />
-                        Agency-Published Estimated Waiting Period for Selection
-                      </div>
-                      <div className="med-wait-box__value">{matchingWait.estimatedWait}</div>
-                      <div className="med-wait-box__note">
-                        {matchingWait.notes} This is an agency estimate, not a guaranteed booking
-                        date.
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <div className="med-enquiry-block">
-                  <h2>Tell Us About Your Medical Need</h2>
-                  <div className="med-enquiry-grid">
-                    <div className="med-field">
-                      <label htmlFor="bodyArea">Affected Body Area / Concern</label>
-                      <input
-                        id="bodyArea"
-                        type="text"
-                        placeholder="e.g. Chest / Heart, Right Knee, Lower Spine"
-                        {...register('bodyArea')}
-                      />
-                    </div>
-                    <div className="med-field">
-                      <label htmlFor="specialityId">Known Speciality (if any)</label>
-                      <select id="specialityId" {...register('specialityId')}>
-                        <option value="">Not sure — let coordinator advise</option>
-                        {cms.medical.specialities.map((s) => (
-                          <option key={s.id} value={s.id}>
-                            {s.name}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    <div className="med-field">
-                      <label htmlFor="preferredLocation">Preferred City in India</label>
-                      <input
-                        id="preferredLocation"
-                        type="text"
-                        placeholder="e.g. New Delhi, Mumbai, Bengaluru, Flexible"
-                        {...register('preferredLocation')}
-                      />
-                    </div>
-                    <div className="med-field">
-                      <label htmlFor="budgetRange">Approximate Budget (Optional)</label>
-                      <input
-                        id="budgetRange"
-                        type="text"
-                        placeholder="e.g. USD 5,000 – 10,000 / Flexible"
-                        {...register('budgetRange')}
-                      />
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              <div className="med-enquiry-block">
-                <h2>Condition Details &amp; Private Medical Reports</h2>
-                <div className="med-field">
-                  <label htmlFor="problemSummary">
-                    Medical Condition, Diagnosis, or Treatment Request *
-                  </label>
-                  <textarea
-                    id="problemSummary"
-                    rows={4}
-                    placeholder="Describe your condition, current symptoms, or the clinical consultation you are seeking..."
-                    {...register('problemSummary')}
-                  />
-                  {errors.problemSummary && (
-                    <span className="med-error">{errors.problemSummary.message}</span>
-                  )}
-                </div>
-
-                <div className="med-field" style={{ marginTop: 12 }}>
-                  <label htmlFor="medicalHistory">
-                    Relevant Medical History or Prior Procedures (Optional)
-                  </label>
-                  <textarea
-                    id="medicalHistory"
-                    rows={2}
-                    placeholder="Medications, allergies, previous surgeries, or mobility needs..."
-                    {...register('medicalHistory')}
-                  />
-                </div>
-
-                <div className="med-upload-box">
-                  <div className="med-upload-box__head">
-                    <Lock size={16} color="#1b8a82" />
-                    <strong>Upload Medical Reports, Scans &amp; Prescriptions (Optional)</strong>
-                  </div>
-                  <p>
-                    Sensitive documents are handled exclusively via private encrypted medical
-                    storage—never placed in the public website Media Library.
-                  </p>
-                  <label className="med-upload-box__trigger">
-                    <Upload size={16} />
-                    <span>Select PDF, JPEG, PNG, or DICOM files</span>
-                    <input
-                      type="file"
-                      multiple
-                      accept=".pdf,.jpg,.jpeg,.png,.dcm"
-                      onChange={handleFileChange}
-                    />
-                  </label>
-                  {attachedFiles.length > 0 && (
-                    <ul className="med-upload-box__files">
-                      {attachedFiles.map((f) => (
-                        <li key={f.name}>
-                          {f.name} ({Math.round(f.size / 1024)} KB)
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </div>
-
-              <div className="med-enquiry-block">
-                <h2>Travel Assistance &amp; Contact Information</h2>
-                <div className="med-field" style={{ marginBottom: 14 }}>
-                  <label htmlFor="travelNeeds">Connected Travel &amp; Stay Preferences</label>
-                  <input
-                    id="travelNeeds"
-                    type="text"
-                    placeholder="Airport pickup, near-hospital hotel, companion stay, wheelchair vehicle..."
-                    {...register('travelNeeds')}
-                  />
-                </div>
-
-                <div className="med-enquiry-grid">
-                  <div className="med-field">
-                    <label htmlFor="patientName">Patient / Companion Name *</label>
-                    <input id="patientName" type="text" {...register('patientName')} />
-                    {errors.patientName && (
-                      <span className="med-error">{errors.patientName.message}</span>
-                    )}
-                  </div>
-                  <div className="med-field">
-                    <label htmlFor="email">Email Address *</label>
-                    <input id="email" type="email" {...register('email')} />
-                    {errors.email && <span className="med-error">{errors.email.message}</span>}
-                  </div>
-                  <div className="med-field">
-                    <label htmlFor="country">Country of Residence *</label>
-                    <input id="country" type="text" {...register('country')} />
-                    {errors.country && <span className="med-error">{errors.country.message}</span>}
-                  </div>
-                  <div className="med-field">
-                    <label htmlFor="phone">Phone / WhatsApp *</label>
-                    <input id="phone" type="tel" {...register('phone')} />
-                    {errors.phone && <span className="med-error">{errors.phone.message}</span>}
-                  </div>
-                </div>
-              </div>
-
-              {errorMsg && <p className="med-error">{errorMsg}</p>}
-
-              <div className="med-enquiry-footer">
-                <p className="med-enquiry-disclaimer">
-                  <Info size={15} />
-                  <span>
-                    MedicureTour is a patient coordination and travel logistics service—not an
-                    automated medical diagnosis tool. Suitability and final treatment dates are
-                    confirmed directly with accredited hospitals after review.
-                  </span>
-                </p>
-                <button type="submit" className="med-btn med-btn--primary" disabled={isSubmitting}>
-                  {isSubmitting ? 'Submitting...' : 'Submit Medical Enquiry'}
-                </button>
-              </div>
-            </form>
-          )}
-
-          <aside className="med-enquiry-aside">
-            <div className="med-card" style={{ padding: 22 }}>
-              <span className="med-eyebrow">WHAT HAPPENS NEXT</span>
-              <h3 style={{ fontSize: '1.1rem', marginBottom: 12 }}>
-                From Enquiry to Confirmed Care
-              </h3>
-              <ol className="med-aside-steps">
-                <li>1. Coordinator reviews your clinical details &amp; preferences.</li>
-                <li>2. Agency contacts relevant hospitals for clinical opinion &amp; availability.</li>
-                <li>3. You receive hospital &amp; doctor options to evaluate at your own pace.</li>
-                <li>4. Only after you decide to proceed are travel &amp; payment steps initiated.</li>
+            <div className="med-enq-hero__steps-box">
+              <h2>What Happens After You Submit</h2>
+              <ol>
+                <li>1. A care coordinator reviews your details and attached reports.</li>
+                <li>2. We consult relevant hospitals for clinical feedback &amp; availability.</li>
+                <li>3. You receive hospital and specialist options to review freely.</li>
+                <li>4. Travel, visa letters, and stays are arranged once you confirm.</li>
               </ol>
             </div>
-          </aside>
+          </div>
+
+          <div className="med-enq-hero__right">
+            {submittedResult ? (
+              <div className="med-card med-enquiry-success">
+                <CheckCircle2 size={46} color="#1b8a82" />
+                <h2>Medical Enquiry Received</h2>
+                <p>
+                  Reference ID: <strong>{submittedResult.refId}</strong>
+                </p>
+                <p>
+                  Our coordination team will review your enquiry, liaise with relevant hospitals,
+                  and share suitable options and availability for your decision.
+                </p>
+                {!isRemoteConnected && (
+                  <p className="med-enquiry-note">
+                    Preview note: Backend API (`VITE_API_BASE_URL`) is not connected yet, so this
+                    submission appears in the local Admin CMS session preview without persistent
+                    server storage.
+                  </p>
+                )}
+                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
+                  <Link
+                    to="/services/medical-travel-logistics"
+                    className="med-btn med-btn--primary"
+                  >
+                    Return to Medical Overview
+                  </Link>
+                  <Link to="/admin/enquiries" className="med-btn med-btn--outline">
+                    View in Admin CMS
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <div className="med-card med-enquiry-card">
+                <div className="med-enquiry-card__head">
+                  <h2>{enquiryHero.formHeading}</h2>
+                  <p>{enquiryHero.formSubheading}</p>
+                </div>
+
+                <div className="med-enquiry-switch" role="tablist" aria-label="Enquiry pathway">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={pathway === 'known'}
+                    className={`med-enquiry-switch__btn ${
+                      pathway === 'known' ? 'med-enquiry-switch__btn--active' : ''
+                    }`}
+                    onClick={() => setPathway('known')}
+                  >
+                    Option 1: Know My Treatment
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={pathway === 'guided'}
+                    className={`med-enquiry-switch__btn ${
+                      pathway === 'guided' ? 'med-enquiry-switch__btn--active' : ''
+                    }`}
+                    onClick={() => setPathway('guided')}
+                  >
+                    Option 2: Help Me Choose
+                  </button>
+                </div>
+
+                <form
+                  className="med-enquiry-form"
+                  onSubmit={handleSubmit(onSubmit)}
+                  noValidate
+                >
+                  <div className="med-enquiry-grid">
+                    <div className="med-field">
+                      <label htmlFor="patientName">Patient Name *</label>
+                      <input
+                        id="patientName"
+                        type="text"
+                        placeholder="Full name"
+                        {...register('patientName')}
+                      />
+                      {errors.patientName && (
+                        <span className="med-error">{errors.patientName.message}</span>
+                      )}
+                    </div>
+                    <div className="med-field">
+                      <label htmlFor="phone">Phone / WhatsApp *</label>
+                      <input
+                        id="phone"
+                        type="tel"
+                        placeholder="+44 / +971 / +254..."
+                        {...register('phone')}
+                      />
+                      {errors.phone && (
+                        <span className="med-error">{errors.phone.message}</span>
+                      )}
+                    </div>
+                    <div className="med-field">
+                      <label htmlFor="country">Country *</label>
+                      <input
+                        id="country"
+                        type="text"
+                        placeholder="Country of residence"
+                        {...register('country')}
+                      />
+                      {errors.country && (
+                        <span className="med-error">{errors.country.message}</span>
+                      )}
+                    </div>
+                    <div className="med-field">
+                      <label htmlFor="city">City *</label>
+                      <input
+                        id="city"
+                        type="text"
+                        placeholder="Your city"
+                        {...register('city')}
+                      />
+                      {errors.city && <span className="med-error">{errors.city.message}</span>}
+                    </div>
+                  </div>
+
+                  <div className="med-field">
+                    <label htmlFor="email">Email Address *</label>
+                    <input
+                      id="email"
+                      type="email"
+                      placeholder="you@example.com"
+                      {...register('email')}
+                    />
+                    {errors.email && <span className="med-error">{errors.email.message}</span>}
+                  </div>
+
+                  {pathway === 'known' ? (
+                    <div className="med-enquiry-subpanel">
+                      <div className="med-enquiry-grid">
+                        <div className="med-field">
+                          <label htmlFor="specialityId">Speciality</label>
+                          <select id="specialityId" {...register('specialityId')}>
+                            <option value="">Select speciality (optional)</option>
+                            {cms.medical.specialities.map((s) => (
+                              <option key={s.id} value={s.id}>
+                                {s.name}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div className="med-field">
+                          <label htmlFor="treatmentId">Treatment / Evaluation</label>
+                          <select id="treatmentId" {...register('treatmentId')}>
+                            <option value="">Select treatment (optional)</option>
+                            {cms.medical.treatments.map((t) => (
+                              <option key={t.id} value={t.id}>
+                                {t.name}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div className="med-field">
+                          <label htmlFor="hospitalId">Preferred Hospital</label>
+                          <select id="hospitalId" {...register('hospitalId')}>
+                            <option value="">Select hospital (optional)</option>
+                            {cms.medical.hospitals.map((h) => (
+                              <option key={h.id} value={h.id}>
+                                {h.name}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div className="med-field">
+                          <label htmlFor="doctorId">Preferred Doctor</label>
+                          <select id="doctorId" {...register('doctorId')}>
+                            <option value="">Select specialist (optional)</option>
+                            {cms.medical.doctors.map((d) => (
+                              <option key={d.id} value={d.id}>
+                                {d.name}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+
+                      {matchingWait && (
+                        <div className="med-wait-box" style={{ marginTop: 12 }}>
+                          <div className="med-wait-box__label">
+                            <Clock size={12} style={{ display: 'inline', marginRight: 4 }} />
+                            Agency-Published Estimated Waiting Period
+                          </div>
+                          <div className="med-wait-box__value">{matchingWait.estimatedWait}</div>
+                          <div className="med-wait-box__note">
+                            {matchingWait.notes} Estimate only; not a guaranteed treatment date.
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="med-enquiry-subpanel">
+                      <div className="med-enquiry-grid">
+                        <div className="med-field">
+                          <label htmlFor="bodyArea">Affected Body Area</label>
+                          <input
+                            id="bodyArea"
+                            type="text"
+                            placeholder="e.g. Heart, Knee, Spine"
+                            {...register('bodyArea')}
+                          />
+                        </div>
+                        <div className="med-field">
+                          <label htmlFor="preferredLocation">Preferred City in India</label>
+                          <input
+                            id="preferredLocation"
+                            type="text"
+                            placeholder="New Delhi, Mumbai, Flexible..."
+                            {...register('preferredLocation')}
+                          />
+                        </div>
+                        <div className="med-field">
+                          <label htmlFor="budgetRange">Approx. Budget (Optional)</label>
+                          <input
+                            id="budgetRange"
+                            type="text"
+                            placeholder="e.g. USD 5,000 – 10,000"
+                            {...register('budgetRange')}
+                          />
+                        </div>
+                        <div className="med-field">
+                          <label htmlFor="specialityId">Suspected Speciality (Optional)</label>
+                          <select id="specialityId" {...register('specialityId')}>
+                            <option value="">Let coordinator advise</option>
+                            {cms.medical.specialities.map((s) => (
+                              <option key={s.id} value={s.id}>
+                                {s.name}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="med-field">
+                    <label htmlFor="problemSummary">Medical Problem / Treatment Details *</label>
+                    <textarea
+                      id="problemSummary"
+                      rows={3}
+                      placeholder="Describe symptoms, medical diagnosis, or desired consultation..."
+                      {...register('problemSummary')}
+                    />
+                    {errors.problemSummary && (
+                      <span className="med-error">{errors.problemSummary.message}</span>
+                    )}
+                  </div>
+
+                  <div className="med-enquiry-grid">
+                    <div className="med-field">
+                      <label htmlFor="medicalHistory">Medical History (Optional)</label>
+                      <input
+                        id="medicalHistory"
+                        type="text"
+                        placeholder="Prior surgery, medications..."
+                        {...register('medicalHistory')}
+                      />
+                    </div>
+                    <div className="med-field">
+                      <label htmlFor="travelNeeds">Travel &amp; Stay Support</label>
+                      <input id="travelNeeds" type="text" {...register('travelNeeds')} />
+                    </div>
+                  </div>
+
+                  <div className="med-upload-box">
+                    <div className="med-upload-box__head">
+                      <Lock size={15} color="#1b8a82" />
+                      <strong>Attach Medical Reports / Scans (Optional)</strong>
+                    </div>
+                    <p>
+                      Routed strictly to private medical storage—never added to public website
+                      media.
+                    </p>
+                    <label className="med-upload-box__trigger">
+                      <Upload size={15} />
+                      <span>Upload PDF, JPG, PNG, or DICOM</span>
+                      <input
+                        type="file"
+                        multiple
+                        accept=".pdf,.jpg,.jpeg,.png,.dcm"
+                        onChange={handleFileChange}
+                      />
+                    </label>
+                    {attachedFiles.length > 0 && (
+                      <ul className="med-upload-box__files">
+                        {attachedFiles.map((f) => (
+                          <li key={f.name}>
+                            {f.name} ({Math.round(f.size / 1024)} KB)
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+
+                  {errorMsg && <p className="med-error">{errorMsg}</p>}
+
+                  <button
+                    type="submit"
+                    className="med-btn med-btn--primary"
+                    style={{ width: '100%', padding: '13px 20px' }}
+                    disabled={isSubmitting}
+                  >
+                    <span>{isSubmitting ? 'Submitting...' : enquiryHero.ctaLabel}</span>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </button>
+
+                  <p className="med-enquiry-disclaimer">
+                    <Info size={14} />
+                    <span>
+                      Coordination service only — MedicureTour does not diagnose conditions or
+                      guarantee clinical suitability.
+                    </span>
+                  </p>
+                </form>
+              </div>
+            )}
+          </div>
         </div>
       </section>
     </MedicalLayout>

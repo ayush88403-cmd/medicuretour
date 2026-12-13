@@ -5,9 +5,10 @@ import { ArrowRight } from 'lucide-react';
 import { useCms } from '@/context/CmsContext';
 import MedicalLayout from '@/components/medical/MedicalLayout';
 import DynamicIcon from '@/components/common/DynamicIcon';
+import SmartImage from '@/components/common/SmartImage';
 
 export default function MedicalSpecialitiesPage() {
-  const { cms } = useCms();
+  const { cms, resolveMedia } = useCms();
   const [search, setSearch] = useState('');
 
   const specialities = cms.medical.specialities.filter((spec) => {
@@ -54,6 +55,7 @@ export default function MedicalSpecialitiesPage() {
           ) : (
             <div className="med-spec-grid">
               {specialities.map((spec) => {
+                const media = resolveMedia(spec.mediaId);
                 const treatmentCount = cms.medical.treatments.filter(
                   (t) => t.specialityId === spec.id && t.published
                 ).length;
@@ -65,17 +67,28 @@ export default function MedicalSpecialitiesPage() {
                   <Link
                     key={spec.id}
                     to={`/medical/specialities/${spec.slug}`}
-                    className="med-card med-spec-card"
+                    className="med-card med-spec-photo-card"
                   >
-                    <div className="med-spec-card__icon">
-                      <DynamicIcon name={spec.icon} size={22} />
+                    <div className="med-spec-photo-card__media">
+                      <SmartImage
+                        src={media.url}
+                        fallbackSrc={media.fallbackUrl}
+                        alt={media.alt}
+                        loading="lazy"
+                      />
+                      <div className="med-spec-photo-card__icon">
+                        <DynamicIcon name={spec.icon} size={20} />
+                      </div>
                     </div>
-                    <span className="med-spec-card__area">{spec.bodyArea}</span>
-                    <h3>{spec.name}</h3>
-                    <p>{spec.description}</p>
-                    <span className="med-spec-card__link">
-                      {treatmentCount} treatments · {hospitalCount} hospitals <ArrowRight size={14} />
-                    </span>
+                    <div className="med-spec-photo-card__body">
+                      <span className="med-spec-card__area">{spec.bodyArea}</span>
+                      <h3>{spec.name}</h3>
+                      <p>{spec.description}</p>
+                      <span className="med-spec-card__link">
+                        {treatmentCount} treatments · {hospitalCount} hospitals{' '}
+                        <ArrowRight size={14} />
+                      </span>
+                    </div>
                   </Link>
                 );
               })}

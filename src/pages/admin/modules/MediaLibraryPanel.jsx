@@ -89,6 +89,39 @@ export default function MediaLibraryPanel() {
             },
           };
         }
+        if (slot === 'medical.enquiryHero') {
+          return {
+            ...prev,
+            medical: {
+              ...prev.medical,
+              pageConfig: {
+                ...prev.medical.pageConfig,
+                enquiryHero: {
+                  ...prev.medical.pageConfig.enquiryHero,
+                  heroMediaId: mediaItem.id,
+                },
+              },
+            },
+          };
+        }
+        if (slot === 'medical.travelBanner') {
+          return {
+            ...prev,
+            medical: {
+              ...prev.medical,
+              pageConfig: {
+                ...prev.medical.pageConfig,
+                landing: {
+                  ...prev.medical.pageConfig.landing,
+                  travelSupportBanner: {
+                    ...prev.medical.pageConfig.landing.travelSupportBanner,
+                    backgroundMediaId: mediaItem.id,
+                  },
+                },
+              },
+            },
+          };
+        }
         if (slot === 'travel.hero') {
           return {
             ...prev,
@@ -250,7 +283,23 @@ export default function MediaLibraryPanel() {
                     style={{ fontSize: '0.72rem', padding: '5px 8px' }}
                     onClick={() => assignBackground(item, 'medical.hero')}
                   >
-                    Set Medical BG
+                    Set Medical Hero
+                  </button>
+                  <button
+                    type="button"
+                    className="adm-btn adm-btn--outline"
+                    style={{ fontSize: '0.72rem', padding: '5px 8px' }}
+                    onClick={() => assignBackground(item, 'medical.enquiryHero')}
+                  >
+                    Set Enquiry Hero
+                  </button>
+                  <button
+                    type="button"
+                    className="adm-btn adm-btn--outline"
+                    style={{ fontSize: '0.72rem', padding: '5px 8px' }}
+                    onClick={() => assignBackground(item, 'medical.travelBanner')}
+                  >
+                    Set Med Travel BG
                   </button>
                   <button
                     type="button"

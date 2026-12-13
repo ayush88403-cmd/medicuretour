@@ -9,15 +9,24 @@ export const MEDICAL_DEFAULTS = {
   pageConfig: {
     landing: {
       eyebrow: 'INTERNATIONAL MEDICAL & TRAVEL COORDINATION',
-      title: 'Structured Medical Care in India, With Coordinated Travel Support',
+      title: 'Medical Treatment with Personalised Care',
       subtitle:
-        'Explore specialities, hospitals, doctors, and agency-published estimated waiting periods—or ask our coordination team to guide you toward suitable options.',
-      heroMediaId: 'media-panel-hospital',
+        'Trusted coordination across accredited Indian hospitals, verified specialists, transparent waiting estimates, and complete patient travel arrangements.',
+      heroMediaId: 'media-med-hero-consultation',
+      heroHighlights: [
+        'Multi-hospital opinions & transparent coordination',
+        'Agency-published estimated waiting periods',
+        'Airport pickup, hospital-adjacent stays & recovery care',
+      ],
+      quickFormTitle: 'Get a Personalised Treatment & Travel Plan',
+      quickFormSubtitle:
+        'Share your details for a coordinator review—no automated diagnoses or instant binding charges.',
+      quickFormCta: 'Request Coordinator Review',
       pathwayOne: {
         badge: 'OPTION 1 · SELF-GUIDED DISCOVERY',
         title: 'I Know What Treatment I Need',
         description:
-          'Browse medical specialities, compare treatments, filter accredited hospitals and specialists, review estimated waiting periods, and send an enquiry with your selection.',
+          'Browse medical specialities, compare treatments, filter hospitals and specialists, review estimated waiting periods, and send an enquiry with your selection.',
         ctaLabel: 'Explore Specialities & Hospitals',
         secondaryLabel: 'Browse Doctors',
       },
@@ -25,7 +34,7 @@ export const MEDICAL_DEFAULTS = {
         badge: 'OPTION 2 · COORDINATOR GUIDANCE',
         title: 'I Need Help Finding the Right Hospital or Doctor',
         description:
-          'Share your medical concern, optional history, and reports securely. Our coordination team reviews your enquiry and shares potential hospital and specialist options for your consideration.',
+          'Share your medical concern, optional history, and reports securely. Our coordination team reviews your enquiry and shares potential hospital and specialist options.',
         ctaLabel: 'Start Guided Medical Enquiry',
         disclaimer:
           'Patient coordination service only — MedicureTour does not diagnose conditions or guarantee clinical suitability.',
@@ -35,38 +44,146 @@ export const MEDICAL_DEFAULTS = {
         title: 'Travel Arrangements Built Around Your Clinical Schedule',
         description:
           'Once your medical plan is underway, our logistics team coordinates hospital-adjacent stays, airport transfers, local commutes, recovery support, and physician-approved leisure only after recovery.',
+        backgroundMediaId: 'media-med-airport-visa',
+      },
+      sectionVisibility: {
+        services: true,
+        specialities: true,
+        treatments: true,
+        howItWorks: true,
+        hospitals: true,
+        doctors: true,
+        travelSupport: true,
+      },
+      sectionHeadings: {
+        servicesEyebrow: 'END-TO-END CARE & LOGISTICS',
+        servicesTitle: 'Comprehensive Medical & Travel Services',
+        servicesSubtitle:
+          'Every step from initial medical opinion and visa letters to airport pickup, hospital coordination, and recovery support.',
+        treatmentsEyebrow: 'EXPLORE TREATMENTS',
+        treatmentsTitle: 'Common Treatment & Evaluation Pathways',
+        treatmentsSubtitle:
+          'Inspect clinical evaluation paths, indicative hospital stays, and hospital-specific waiting period estimates.',
+        journeyEyebrow: 'HOW IT WORKS',
+        journeyTitle: 'Your Step-by-Step Patient Journey',
+        journeySubtitle:
+          'Clear human coordination from initial enquiry through hospital selection, travel arrangements, and safe recovery.',
       },
     },
+
+    enquiryHero: {
+      eyebrow: 'PATIENT COORDINATION DESK · INDIA',
+      title: 'Medical Treatment with Personalised Care',
+      subtitle:
+        'Connect directly with our international care coordinators. Select a hospital and treatment yourself, or describe your medical condition and attach reports for guided specialist recommendations.',
+      heroMediaId: 'media-med-hero-consultation',
+      formHeading: 'Start Your Medical Enquiry',
+      formSubheading: 'Reviewed by our coordination team within 24 hours.',
+      ctaLabel: 'Submit Medical Enquiry',
+    },
+
+    patientServices: [
+      {
+        id: 'ms-opinion',
+        title: 'Medical Opinion & Consultation',
+        description:
+          'Structured clinical report review and specialist opinions before you plan international travel.',
+        icon: 'stethoscope',
+        mediaId: 'media-med-digital-opinion',
+      },
+      {
+        id: 'ms-pretravel',
+        title: 'Pre-Travel Consultation',
+        description:
+          'Video or coordinator-assisted planning covering expected stay duration, companion needs, and recovery timelines.',
+        icon: 'calendar',
+        mediaId: 'media-med-hero-consultation',
+      },
+      {
+        id: 'ms-visa',
+        title: 'Medical Visa Assistance',
+        description:
+          'Hospital invitation letters and clear documentation checklists for medical and medical-attendant visas.',
+        icon: 'file-text',
+        mediaId: 'media-med-airport-visa',
+      },
+      {
+        id: 'ms-airport',
+        title: 'Airport Transportation',
+        description:
+          'Flight-tracked airport meet-and-greet with wheelchair-accessible or comfortable private transfers.',
+        icon: 'plane',
+        mediaId: 'media-med-airport-visa',
+      },
+      {
+        id: 'ms-accommodation',
+        title: 'Near-Hospital Accommodation',
+        description:
+          'Quiet, recovery-friendly hotels and serviced apartments selected close to your treating hospital.',
+        icon: 'hotel',
+        mediaId: 'media-hotel-suite',
+      },
+      {
+        id: 'ms-hospital-coord',
+        title: 'Hospital Coordination',
+        description:
+          'Appointment scheduling, admission support, interpreter coordination, and transparent waiting estimates.',
+        icon: 'building-2',
+        mediaId: 'media-med-clinical-team',
+      },
+      {
+        id: 'ms-patient-assist',
+        title: 'Patient & Recovery Assistance',
+        description:
+          'Dedicated local coordinator, pharmacy assistance, follow-up visits, and sightseeing only when medically cleared.',
+        icon: 'heart-handshake',
+        mediaId: 'media-med-patient-bedside',
+      },
+    ],
+
     processSteps: [
       {
         step: '01',
         title: 'Submit Medical Enquiry',
+        mediaId: 'media-med-digital-opinion',
         description:
-          'Choose a specific hospital, doctor, or treatment—or submit a guided enquiry describing your condition and medical reports.',
+          'Choose a specific hospital, doctor, or treatment—or submit a guided enquiry describing your condition and private medical reports.',
       },
       {
         step: '02',
-        title: 'Coordination Team Review',
+        title: 'Medical Coordination & Review',
+        mediaId: 'media-med-clinical-team',
         description:
-          'MedicureTour coordinators review your case details and liaise with partner hospital international desks.',
+          'MedicureTour coordinators review your enquiry and liaise with hospital international desks for specialist feedback.',
       },
       {
         step: '03',
-        title: 'Review Options & Waiting Estimates',
+        title: 'Hospital Selection & Waiting Estimates',
+        mediaId: 'media-panel-hospital',
         description:
-          'Receive hospital and specialist options, preliminary care outlines, and confirmed availability beyond published estimates.',
+          'Compare hospital options, doctor profiles, and confirmed scheduling beyond agency-published waiting estimates.',
       },
       {
         step: '04',
-        title: 'Travel, Admission & Recovery Support',
+        title: 'Travel Arrangements & Treatment Support',
+        mediaId: 'media-med-airport-visa',
         description:
-          'Upon your decision to proceed, we arrange airport transfers, near-hospital stays, local transport, and post-discharge recovery logistics.',
+          'Once you confirm how to proceed, we arrange medical visa support, airport transfers, near-hospital stays, and admission coordination.',
+      },
+      {
+        step: '05',
+        title: 'Recovery Care & Optional Sightseeing',
+        mediaId: 'media-med-patient-bedside',
+        description:
+          'Post-discharge follow-ups and gentle sightseeing arranged strictly after physician clearance.',
       },
     ],
+
     medicalTravelHighlights: [
       {
         id: 'med-stay',
         icon: 'hotel',
+        mediaId: 'media-hotel-suite',
         title: 'Accommodation Near Your Hospital',
         description:
           'Quiet, recovery-friendly hotels and serviced apartments vetted for accessibility and proximity to your care center.',
@@ -74,6 +191,7 @@ export const MEDICAL_DEFAULTS = {
       {
         id: 'med-airport',
         icon: 'plane',
+        mediaId: 'media-med-airport-visa',
         title: 'Airport Pickup & Drop',
         description:
           'Dedicated arrival reception with wheelchair-accessible or stretcher-compatible vehicle arrangements on request.',
@@ -81,6 +199,7 @@ export const MEDICAL_DEFAULTS = {
       {
         id: 'med-local',
         icon: 'car',
+        mediaId: 'media-med-corridor',
         title: 'Hospital Transfers & Local Transport',
         description:
           'Punctual door-to-door transport between your hotel, diagnostics labs, and hospital appointments.',
@@ -88,6 +207,7 @@ export const MEDICAL_DEFAULTS = {
       {
         id: 'med-recovery',
         icon: 'heart-handshake',
+        mediaId: 'media-med-patient-bedside',
         title: 'Recovery Assistance',
         description:
           'Attendant coordination, dietary preferences, follow-up scheduling, and pharmacy run support.',
@@ -95,6 +215,7 @@ export const MEDICAL_DEFAULTS = {
       {
         id: 'med-sightseeing',
         icon: 'compass',
+        mediaId: 'media-panel-travel',
         title: 'Sightseeing After Recovery (When Medically Appropriate)',
         description:
           'Gentle city excursions arranged strictly after medical clearance and only when appropriate for your recovery stage.',
@@ -109,6 +230,7 @@ export const MEDICAL_DEFAULTS = {
       name: 'Cardiology & Cardiac Care',
       bodyArea: 'Heart & Vascular',
       icon: 'heart-pulse',
+      mediaId: 'media-med-clinical-team',
       summary:
         'Coordination for diagnostic evaluations, interventional cardiology, and cardiac surgical consultations.',
       description:
@@ -121,6 +243,7 @@ export const MEDICAL_DEFAULTS = {
       name: 'Orthopedics & Joint Replacement',
       bodyArea: 'Bones, Joints & Spine',
       icon: 'activity',
+      mediaId: 'media-med-facility-suite',
       summary:
         'Hospital and specialist coordination for knee, hip, shoulder, and sports injury care.',
       description:
@@ -133,6 +256,7 @@ export const MEDICAL_DEFAULTS = {
       name: 'Oncology & Multidisciplinary Care',
       bodyArea: 'Comprehensive Oncology',
       icon: 'shield-plus',
+      mediaId: 'media-med-diagnostics',
       summary:
         'Tumor-board coordination across medical, surgical, and radiation oncology departments.',
       description:
@@ -145,6 +269,7 @@ export const MEDICAL_DEFAULTS = {
       name: 'Neurology & Spine Care',
       bodyArea: 'Brain, Nerves & Spine',
       icon: 'brain',
+      mediaId: 'media-med-corridor',
       summary:
         'Specialist consultations for spine conditions, neurovascular care, and movement disorders.',
       description:
@@ -157,6 +282,7 @@ export const MEDICAL_DEFAULTS = {
       name: 'Renal Care & Urology',
       bodyArea: 'Kidneys & Urinary Tract',
       icon: 'stethoscope',
+      mediaId: 'media-med-digital-opinion',
       summary:
         'Regulatory guidance, evaluation coordination, and specialist appointments for renal and urological care.',
       description:
@@ -169,6 +295,7 @@ export const MEDICAL_DEFAULTS = {
       name: "Women's Health & Fertility",
       bodyArea: 'Reproductive & Gynecologic Health',
       icon: 'heart',
+      mediaId: 'media-med-hero-consultation',
       summary:
         'Discreet coordination for gynecologic procedures, minimally invasive surgery, and fertility consultations.',
       description:
@@ -182,6 +309,7 @@ export const MEDICAL_DEFAULTS = {
       id: 'treat-cabg',
       slug: 'coronary-artery-bypass-evaluation',
       specialityId: 'spec-cardiology',
+      mediaId: 'media-med-clinical-team',
       name: 'Coronary Bypass (CABG) Consultation & Care',
       shortInfo:
         'Comprehensive cardiac evaluation and surgical coordination for multi-vessel coronary artery disease.',
@@ -199,6 +327,7 @@ export const MEDICAL_DEFAULTS = {
       id: 'treat-tkr',
       slug: 'total-knee-replacement-care',
       specialityId: 'spec-orthopedics',
+      mediaId: 'media-med-facility-suite',
       name: 'Total Knee Replacement Evaluation',
       shortInfo:
         'Orthopedic assessment, implant planning, and guided rehabilitation coordination.',
@@ -216,6 +345,7 @@ export const MEDICAL_DEFAULTS = {
       id: 'treat-spine',
       slug: 'minimally-invasive-spine-evaluation',
       specialityId: 'spec-neurology',
+      mediaId: 'media-med-corridor',
       name: 'Minimally Invasive Spine Evaluation',
       shortInfo:
         'Neurosurgical and spine specialist review for disc prolapse, stenosis, and nerve compression.',
@@ -233,6 +363,7 @@ export const MEDICAL_DEFAULTS = {
       id: 'treat-onco-board',
       slug: 'multidisciplinary-oncology-opinion',
       specialityId: 'spec-oncology',
+      mediaId: 'media-med-diagnostics',
       name: 'Multidisciplinary Oncology Evaluation',
       shortInfo:
         'Coordinated review of pathology and imaging with medical and surgical oncology teams.',
@@ -259,7 +390,7 @@ export const MEDICAL_DEFAULTS = {
       isSampleData: true,
       verificationLabel: 'Sample Development Record — Replace with Verified Client Hospital',
       mediaId: 'media-panel-hospital',
-      galleryMediaIds: ['media-panel-hospital', 'media-medical-interior'],
+      galleryMediaIds: ['media-panel-hospital', 'media-medical-interior', 'media-med-corridor'],
       overview:
         'Sample quaternary-care hospital profile demonstrating MedicureTour directory structure, facility tags, doctor associations, and hospital-specific treatment waiting periods.',
       facilities: [
@@ -305,8 +436,8 @@ export const MEDICAL_DEFAULTS = {
       state: 'Karnataka',
       isSampleData: true,
       verificationLabel: 'Sample Development Record — Replace with Verified Client Hospital',
-      mediaId: 'media-panel-hospital',
-      galleryMediaIds: ['media-panel-hospital', 'media-medical-interior'],
+      mediaId: 'media-med-corridor',
+      galleryMediaIds: ['media-med-corridor', 'media-panel-hospital'],
       overview:
         'Sample orthopedic and neurosciences center record structured for CMS publishing, gallery replacement, and waiting-period management.',
       facilities: [
@@ -404,10 +535,6 @@ export const MEDICAL_DEFAULTS = {
     },
   ],
 
-  /**
-   * Independent Hospital + Treatment Estimated Waiting Period records.
-   * Each hospital-treatment combination maintains its own agency-published estimate.
-   */
   waitingPeriods: [
     {
       id: 'wait-delhi-cabg',

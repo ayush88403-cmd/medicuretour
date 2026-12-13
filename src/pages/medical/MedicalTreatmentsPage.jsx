@@ -4,9 +4,10 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Clock } from 'lucide-react';
 import { useCms } from '@/context/CmsContext';
 import MedicalLayout from '@/components/medical/MedicalLayout';
+import SmartImage from '@/components/common/SmartImage';
 
 export default function MedicalTreatmentsPage() {
-  const { cms } = useCms();
+  const { cms, resolveMedia } = useCms();
   const [search, setSearch] = useState('');
   const [specialityFilter, setSpecialityFilter] = useState('all');
 
@@ -54,47 +55,58 @@ export default function MedicalTreatmentsPage() {
             </select>
           </div>
 
-          <div className="med-spec-grid">
+          <div className="med-photo-grid-4">
             {treatments.map((treatment) => {
+              const media = resolveMedia(treatment.mediaId);
               const spec = cms.medical.specialities.find((s) => s.id === treatment.specialityId);
               const waits = cms.medical.waitingPeriods.filter(
                 (w) => w.treatmentId === treatment.id && w.published
               );
 
               return (
-                <article key={treatment.id} className="med-card med-spec-card">
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                    {spec && <span className="med-badge">{spec.name}</span>}
-                    {treatment.isSampleData && (
-                      <span className="med-badge med-badge--sample">Sample Entry</span>
-                    )}
+                <article key={treatment.id} className="med-card med-photo-card">
+                  <div className="med-photo-card__img">
+                    <SmartImage
+                      src={media.url}
+                      fallbackSrc={media.fallbackUrl}
+                      alt={media.alt}
+                      loading="lazy"
+                    />
                   </div>
-                  <h3>{treatment.name}</h3>
-                  <p>{treatment.shortInfo}</p>
-
-                  {waits.length > 0 && (
-                    <div className="med-wait-box" style={{ marginTop: 6 }}>
-                      <div className="med-wait-box__label">
-                        <Clock size={12} style={{ display: 'inline', marginRight: 4 }} />
-                        Waiting Estimates ({waits.length} hospitals)
-                      </div>
-                      <div className="med-wait-box__value">{waits[0].estimatedWait}</div>
+                  <div className="med-photo-card__body">
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                      {spec && <span className="med-badge">{spec.name}</span>}
+                      {treatment.isSampleData && (
+                        <span className="med-badge med-badge--sample">Sample Entry</span>
+                      )}
                     </div>
-                  )}
+                    <h3>{treatment.name}</h3>
+                    <p>{treatment.shortInfo}</p>
 
-                  <div style={{ marginTop: 'auto', paddingTop: 10, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                    <Link
-                      to={`/medical/treatments/${treatment.slug}`}
-                      className="med-btn med-btn--outline"
-                    >
-                      Compare Hospitals <ArrowRight size={14} />
-                    </Link>
-                    <Link
-                      to={`/medical/enquiry?treatmentId=${treatment.id}&specialityId=${treatment.specialityId}`}
-                      className="med-btn med-btn--primary"
-                    >
-                      Enquire
-                    </Link>
+                    {waits.length > 0 && (
+                      <div className="med-wait-box" style={{ marginTop: 6 }}>
+                        <div className="med-wait-box__label">
+                          <Clock size={12} style={{ display: 'inline', marginRight: 4 }} />
+                          Waiting Estimates ({waits.length} hospitals)
+                        </div>
+                        <div className="med-wait-box__value">{waits[0].estimatedWait}</div>
+                      </div>
+                    )}
+
+                    <div className="med-photo-card__actions">
+                      <Link
+                        to={`/medical/treatments/${treatment.slug}`}
+                        className="med-btn med-btn--outline"
+                      >
+                        Compare <ArrowRight size={14} />
+                      </Link>
+                      <Link
+                        to={`/medical/enquiry?treatmentId=${treatment.id}&specialityId=${treatment.specialityId}`}
+                        className="med-btn med-btn--primary"
+                      >
+                        Enquire
+                      </Link>
+                    </div>
                   </div>
                 </article>
               );

@@ -55,6 +55,14 @@ export function OverviewPanel() {
 
 export function PageManagerPanel() {
   const { draftCms, updateCmsSection } = useCms();
+  const medLanding = draftCms.medical.pageConfig.landing;
+  const medEnquiry = draftCms.medical.pageConfig.enquiryHero;
+
+  const [medTitle, setMedTitle] = useState(medLanding.title);
+  const [medSubtitle, setMedSubtitle] = useState(medLanding.subtitle);
+  const [medQuickCta, setMedQuickCta] = useState(medLanding.quickFormCta);
+  const [enqTitle, setEnqTitle] = useState(medEnquiry.title);
+  const [enqSubtitle, setEnqSubtitle] = useState(medEnquiry.subtitle);
 
   const toggleSection = (pageId, sectionId) => {
     updateCmsSection(
@@ -75,14 +83,108 @@ export function PageManagerPanel() {
     );
   };
 
+  const toggleMedicalSection = (key) => {
+    updateCmsSection(
+      (prev) => ({
+        ...prev,
+        medical: {
+          ...prev.medical,
+          pageConfig: {
+            ...prev.medical.pageConfig,
+            landing: {
+              ...prev.medical.pageConfig.landing,
+              sectionVisibility: {
+                ...prev.medical.pageConfig.landing.sectionVisibility,
+                [key]: !prev.medical.pageConfig.landing.sectionVisibility?.[key],
+              },
+            },
+          },
+        },
+      }),
+      { publish: true, auditAction: `Toggled Medical section "${key}"` }
+    );
+  };
+
+  const saveMedicalCopy = (e) => {
+    e.preventDefault();
+    updateCmsSection(
+      (prev) => ({
+        ...prev,
+        medical: {
+          ...prev.medical,
+          pageConfig: {
+            ...prev.medical.pageConfig,
+            landing: {
+              ...prev.medical.pageConfig.landing,
+              title: medTitle,
+              subtitle: medSubtitle,
+              quickFormCta: medQuickCta,
+            },
+            enquiryHero: {
+              ...prev.medical.pageConfig.enquiryHero,
+              title: enqTitle,
+              subtitle: enqSubtitle,
+            },
+          },
+        },
+      }),
+      { publish: true, auditAction: 'Updated Medical Hero & Enquiry Hero headings' }
+    );
+  };
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div className="adm-head">
         <div>
           <h1>Page &amp; Section Management</h1>
-          <p>Configure section visibility, backgrounds, and draft/publish status per page.</p>
+          <p>Configure section visibility, medical hero copy, backgrounds, and draft/publish status.</p>
         </div>
       </div>
+
+      <form className="adm-card" onSubmit={saveMedicalCopy}>
+        <h2 style={{ fontSize: '1.05rem', marginBottom: 12 }}>
+          Medical + Travel Hero &amp; Section Visibility
+        </h2>
+        <div className="adm-form-grid">
+          <label>
+            <span>Medical Landing Hero Title</span>
+            <input value={medTitle} onChange={(e) => setMedTitle(e.target.value)} />
+          </label>
+          <label>
+            <span>Medical Hero Quick Form CTA</span>
+            <input value={medQuickCta} onChange={(e) => setMedQuickCta(e.target.value)} />
+          </label>
+          <label>
+            <span>Medical Enquiry Hero Title</span>
+            <input value={enqTitle} onChange={(e) => setEnqTitle(e.target.value)} />
+          </label>
+        </div>
+        <div className="adm-form-grid" style={{ marginTop: 10 }}>
+          <label>
+            <span>Medical Landing Subtitle</span>
+            <textarea rows={2} value={medSubtitle} onChange={(e) => setMedSubtitle(e.target.value)} />
+          </label>
+          <label>
+            <span>Medical Enquiry Subtitle</span>
+            <textarea rows={2} value={enqSubtitle} onChange={(e) => setEnqSubtitle(e.target.value)} />
+          </label>
+        </div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12, alignItems: 'center' }}>
+          <button type="submit" className="adm-btn adm-btn--primary">
+            Save Medical Headings
+          </button>
+          {Object.entries(medLanding.sectionVisibility || {}).map(([key, visible]) => (
+            <button
+              key={key}
+              type="button"
+              className={`adm-btn ${visible ? 'adm-btn--outline' : 'adm-btn--danger'}`}
+              onClick={() => toggleMedicalSection(key)}
+            >
+              {key}: {visible ? 'Visible' : 'Hidden'}
+            </button>
+          ))}
+        </div>
+      </form>
 
       {draftCms.pages.map((page) => (
         <div key={page.id} className="adm-card">

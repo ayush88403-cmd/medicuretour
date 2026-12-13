@@ -4,9 +4,10 @@ import { ArrowRight, Info } from 'lucide-react';
 import { useCms } from '@/context/CmsContext';
 import MedicalLayout from '@/components/medical/MedicalLayout';
 import DynamicIcon from '@/components/common/DynamicIcon';
+import SmartImage from '@/components/common/SmartImage';
 
 export default function MedicalTravelAssistancePage() {
-  const { cms } = useCms();
+  const { cms, resolveMedia } = useCms();
   const { medicalTravelHighlights, travelSupportBanner } = cms.medical.pageConfig;
 
   return (
@@ -21,16 +22,29 @@ export default function MedicalTravelAssistancePage() {
           <h1 className="med-title">{travelSupportBanner.title}</h1>
           <p className="med-subtitle">{travelSupportBanner.description}</p>
 
-          <div className="med-travel-strip" style={{ marginTop: 30 }}>
-            {medicalTravelHighlights.map((item) => (
-              <div key={item.id} className="med-card" style={{ padding: 22 }}>
-                <div className="med-travel-strip__icon">
-                  <DynamicIcon name={item.icon} size={20} />
-                </div>
-                <h2 style={{ fontSize: '1.05rem', margin: '12px 0 6px' }}>{item.title}</h2>
-                <p style={{ fontSize: '0.86rem', color: '#43556b' }}>{item.description}</p>
-              </div>
-            ))}
+          <div className="med-photo-grid-4" style={{ marginTop: 30 }}>
+            {medicalTravelHighlights.map((item) => {
+              const media = resolveMedia(item.mediaId);
+              return (
+                <article key={item.id} className="med-card med-photo-card">
+                  <div className="med-photo-card__img">
+                    <SmartImage
+                      src={media.url}
+                      fallbackSrc={media.fallbackUrl}
+                      alt={media.alt}
+                      loading="lazy"
+                    />
+                    <span className="med-photo-card__badge">
+                      <DynamicIcon name={item.icon} size={16} />
+                    </span>
+                  </div>
+                  <div className="med-photo-card__body">
+                    <h2 style={{ fontSize: '1.04rem' }}>{item.title}</h2>
+                    <p>{item.description}</p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
 
           <div

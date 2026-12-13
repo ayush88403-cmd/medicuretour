@@ -350,6 +350,7 @@ export function SpecialitiesAdminPanel() {
   const [name, setName] = useState('');
   const [bodyArea, setBodyArea] = useState('');
   const [summary, setSummary] = useState('');
+  const [mediaId, setMediaId] = useState('media-med-clinical-team');
 
   const handleAdd = (e) => {
     e.preventDefault();
@@ -360,6 +361,7 @@ export function SpecialitiesAdminPanel() {
       name: name.trim(),
       bodyArea: bodyArea.trim() || 'General Care',
       icon: 'stethoscope',
+      mediaId,
       summary: summary.trim() || 'Speciality added via Admin CMS.',
       description: summary.trim() || 'Speciality managed via Admin CMS.',
       published: true,
@@ -381,7 +383,7 @@ export function SpecialitiesAdminPanel() {
       <div className="adm-head">
         <div>
           <h1>Speciality Management</h1>
-          <p>Organize clinical departments and body areas for treatment discovery.</p>
+          <p>Organize clinical departments, body areas, and Media Library imagery.</p>
         </div>
       </div>
 
@@ -394,6 +396,14 @@ export function SpecialitiesAdminPanel() {
           <label>
             <span>Body Area</span>
             <input value={bodyArea} onChange={(e) => setBodyArea(e.target.value)} />
+          </label>
+          <label>
+            <span>Image (Media Library)</span>
+            <select value={mediaId} onChange={(e) => setMediaId(e.target.value)}>
+              {cms.mediaLibrary.map((m) => (
+                <option key={m.id} value={m.id}>{m.title}</option>
+              ))}
+            </select>
           </label>
           <label>
             <span>Summary</span>
@@ -434,6 +444,7 @@ export function TreatmentsAdminPanel() {
   const [name, setName] = useState('');
   const [specialityId, setSpecialityId] = useState(cms.medical.specialities[0]?.id || '');
   const [shortInfo, setShortInfo] = useState('');
+  const [mediaId, setMediaId] = useState('media-med-facility-suite');
 
   const handleAdd = (e) => {
     e.preventDefault();
@@ -442,6 +453,7 @@ export function TreatmentsAdminPanel() {
       id: `treat-${Date.now()}`,
       slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
       specialityId,
+      mediaId,
       name: name.trim(),
       shortInfo: shortInfo.trim() || 'Treatment pathway configured via Admin CMS.',
       overview: shortInfo.trim() || 'Treatment pathway configured via Admin CMS.',
@@ -468,7 +480,7 @@ export function TreatmentsAdminPanel() {
       <div className="adm-head">
         <div>
           <h1>Treatment Management</h1>
-          <p>Manage treatment descriptions, speciality mapping, and associated hospitals.</p>
+          <p>Manage treatment descriptions, imagery, speciality mapping, and associated hospitals.</p>
         </div>
       </div>
 
@@ -483,6 +495,14 @@ export function TreatmentsAdminPanel() {
             <select value={specialityId} onChange={(e) => setSpecialityId(e.target.value)}>
               {cms.medical.specialities.map((s) => (
                 <option key={s.id} value={s.id}>{s.name}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <span>Image (Media Library)</span>
+            <select value={mediaId} onChange={(e) => setMediaId(e.target.value)}>
+              {cms.mediaLibrary.map((m) => (
+                <option key={m.id} value={m.id}>{m.title}</option>
               ))}
             </select>
           </label>

@@ -3,9 +3,10 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { useCms } from '@/context/CmsContext';
 import MedicalLayout from '@/components/medical/MedicalLayout';
+import SmartImage from '@/components/common/SmartImage';
 
 export default function MedicalProcessPage() {
-  const { cms } = useCms();
+  const { cms, resolveMedia } = useCms();
   const { processSteps } = cms.medical.pageConfig;
 
   return (
@@ -23,14 +24,27 @@ export default function MedicalProcessPage() {
             reviewed by human coordinators with hospital confirmation before travel or payment.
           </p>
 
-          <div className="med-steps-grid" style={{ marginTop: 32 }}>
-            {processSteps.map((step) => (
-              <div key={step.step} className="med-step-card">
-                <span className="med-step-card__num">{step.step}</span>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </div>
-            ))}
+          <div className="med-journey-grid" style={{ marginTop: 32 }}>
+            {processSteps.map((step) => {
+              const media = resolveMedia(step.mediaId);
+              return (
+                <article key={step.step} className="med-card med-journey-card">
+                  <div className="med-journey-card__img">
+                    <SmartImage
+                      src={media.url}
+                      fallbackSrc={media.fallbackUrl}
+                      alt={media.alt}
+                      loading="lazy"
+                    />
+                    <span className="med-journey-card__num">{step.step}</span>
+                  </div>
+                  <div className="med-journey-card__body">
+                    <h3>{step.title}</h3>
+                    <p>{step.description}</p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
