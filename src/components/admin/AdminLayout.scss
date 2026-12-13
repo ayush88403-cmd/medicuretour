@@ -1,0 +1,361 @@
+.admin-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 440px;
+  background: $adm-surface;
+  border: 1px solid $adm-border;
+  border-radius: $radius-lg;
+  padding: 32px;
+  box-shadow: $shadow-light-md;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  h1 {
+    font-size: 1.45rem;
+    font-weight: 700;
+  }
+
+  &__sub {
+    font-size: 0.85rem;
+    color: $adm-ink-muted;
+  }
+}
+
+.admin-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  input {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid $adm-border;
+    font-family: inherit;
+    font-size: 0.88rem;
+  }
+}
+
+.admin-login-error {
+  font-size: 0.8rem;
+  color: #dc2626;
+}
+
+.admin-login-back {
+  font-size: 0.84rem;
+  color: $adm-accent;
+  font-weight: 600;
+}
+
+.admin-shell {
+  display: grid;
+  grid-template-columns: 268px 1fr;
+  min-height: 100vh;
+
+  @include respond-below($bp-desktop) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-sidebar {
+  background: $adm-surface;
+  border-right: 1px solid $adm-border;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+
+  @include respond-below($bp-desktop) {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    width: 270px;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+
+    &--open {
+      transform: translateX(0);
+    }
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 6px 12px;
+    border-bottom: 1px solid $adm-border;
+  }
+
+  &__close {
+    display: none;
+    @include respond-below($bp-desktop) {
+      display: inline-flex;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  &__link {
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #334155;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      background: #f1f5f9;
+      color: $adm-ink;
+    }
+
+    &--active {
+      background: #e8f2fb;
+      color: $adm-accent;
+      font-weight: 700;
+    }
+  }
+}
+
+.admin-workspace {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.admin-topbar {
+  background: $adm-surface;
+  border-bottom: 1px solid $adm-border;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+
+  &__left,
+  &__right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  &__burger {
+    display: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid $adm-border;
+    align-items: center;
+    justify-content: center;
+
+    @include respond-below($bp-desktop) {
+      display: inline-flex;
+    }
+  }
+}
+
+.admin-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: $radius-pill;
+  font-size: 0.76rem;
+  font-weight: 600;
+
+  &--preview {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  &--live {
+    background: #dcfce7;
+    color: #166534;
+  }
+}
+
+.admin-draft-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: $radius-pill;
+  background: #e0f2fe;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #075985;
+}
+
+.admin-content {
+  padding: 26px;
+  max-width: 1220px;
+  width: 100%;
+
+  @include respond-below($bp-mobile) {
+    padding: 16px;
+  }
+}
+
+/* Shared Admin UI Utilities */
+.adm-card {
+  background: $adm-surface;
+  border: 1px solid $adm-border;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: $shadow-light-sm;
+}
+
+.adm-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  p {
+    font-size: 0.86rem;
+    color: $adm-ink-muted;
+  }
+}
+
+.adm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+
+  &--primary {
+    background: $adm-accent;
+    color: #ffffff;
+
+    &:hover {
+      background: #0a477e;
+    }
+  }
+
+  &--outline {
+    background: #ffffff;
+    border: 1px solid $adm-border;
+    color: $adm-ink;
+
+    &:hover {
+      border-color: $adm-accent;
+      color: $adm-accent;
+    }
+  }
+
+  &--danger {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+}
+
+.adm-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $adm-ink;
+  }
+
+  input,
+  select,
+  textarea {
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid $adm-border;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 0.86rem;
+  }
+}
+
+.adm-table-wrap {
+  overflow-x: auto;
+}
+
+.adm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+
+  th,
+  td {
+    text-align: left;
+    padding: 11px 12px;
+    border-bottom: 1px solid $adm-border;
+    vertical-align: top;
+  }
+
+  th {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $adm-ink-muted;
+    background: #f8fafc;
+  }
+}
+
+.adm-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: $radius-pill;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: #e2e8f0;
+  color: #334155;
+
+  &--green {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  &--amber {
+    background: #fef3c7;
+    color: #92400e;
+  }
+}

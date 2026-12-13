@@ -1,9 +1,12 @@
-/**
- * CMS-ready default content schema for MedicureTour.
- * In production, these structures map 1:1 to MongoDB collections managed via the
- * Admin Dashboard (homepage settings, service pillars, destinations, hospitals, packages).
- */
+import { MEDIA_DEFAULTS } from './mediaDefaults';
+import { MEDICAL_DEFAULTS } from './medicalDefaults';
+import { TRAVEL_DEFAULTS } from './travelDefaults';
+import { ADMIN_DEFAULTS } from './adminDefaults';
 
+/**
+ * Unified CMS-ready default content schema for MedicureTour.
+ * Preserves all existing homepage keys while powering Medical, Travel, and Admin CMS routes.
+ */
 export const CMS_DEFAULTS = {
   seo: {
     title: 'MedicureTour | Medical Tourism & Travel Logistics in India',
@@ -26,7 +29,7 @@ export const CMS_DEFAULTS = {
       {
         id: 'services',
         label: 'Our Services',
-        path: '/services/travel-logistics',
+        path: '/services/medical-travel-logistics',
         children: [
           {
             id: 'travel-only',
@@ -43,15 +46,15 @@ export const CMS_DEFAULTS = {
       {
         id: 'destinations',
         label: 'Destinations',
-        path: '/destinations',
+        path: '/travel/destinations',
         children: [
-          { id: 'delhi-ncr', label: 'New Delhi & NCR', path: '/destinations#delhi' },
-          { id: 'mumbai', label: 'Mumbai', path: '/destinations#mumbai' },
-          { id: 'jaipur-udaipur', label: 'Jaipur & Udaipur', path: '/destinations#rajasthan' },
-          { id: 'chennai-bengaluru', label: 'Chennai & Bengaluru', path: '/destinations#south' },
+          { id: 'delhi-agra', label: 'New Delhi & Agra', path: '/travel/destinations/delhi-and-agra' },
+          { id: 'jaipur-udaipur', label: 'Jaipur & Udaipur', path: '/travel/destinations/jaipur-and-udaipur' },
+          { id: 'kerala', label: 'Kerala Backwaters', path: '/travel/destinations/kerala-backwaters-and-munnar' },
+          { id: 'mumbai', label: 'Mumbai & Coastal', path: '/travel/destinations/mumbai-and-coastal-escapes' },
         ],
       },
-      { id: 'packages', label: 'Packages', path: '/packages' },
+      { id: 'packages', label: 'Packages', path: '/services/travel-logistics#packages' },
       { id: 'contact', label: 'Contact', path: '/contact' },
     ],
     ctaLabel: 'Get in Touch',
@@ -63,6 +66,7 @@ export const CMS_DEFAULTS = {
     headlineAccent: 'Made Seamless.',
     subtitle: "Choose the assistance you need. We'll take care of the rest.",
     backgroundImage: {
+      mediaId: 'media-hero-taj',
       url: 'https://images.unsplash.com/photo-1587135941948-670b381f08ce?auto=format&fit=crop&w=1920&q=85',
       fallbackUrl:
         'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1920&q=85',
@@ -86,6 +90,7 @@ export const CMS_DEFAULTS = {
       ctaVariant: 'outline',
       icon: 'luggage',
       image: {
+        mediaId: 'media-panel-travel',
         url: 'https://images.unsplash.com/photo-1571586474585-eb06b013a79d?auto=format&fit=crop&w=1200&q=85',
         fallbackUrl:
           'https://images.unsplash.com/photo-1695956353120-54ce5e91632b?auto=format&fit=crop&w=1200&q=85',
@@ -133,6 +138,7 @@ export const CMS_DEFAULTS = {
       ctaVariant: 'gold',
       icon: 'medical-cross',
       image: {
+        mediaId: 'media-panel-hospital',
         url: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&q=85',
         fallbackUrl:
           'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=85',
@@ -185,30 +191,50 @@ export const CMS_DEFAULTS = {
     },
   ],
 
-  destinations: [
+  pages: [
     {
-      id: 'delhi',
-      city: 'New Delhi & NCR',
-      highlight: 'Quaternary Care & Heritage Gateways',
-      description: 'Home to JCI-accredited multi-specialty institutes and iconic monuments.',
+      id: 'page-home',
+      slug: '/',
+      name: 'Homepage',
+      status: 'published',
+      heroMediaId: 'media-hero-taj',
+      sections: [
+        { id: 'sec-hero', title: 'Hero & Primary Pathways', visible: true, order: 1 },
+        { id: 'sec-details', title: 'Tailored Assistance Breakdown', visible: true, order: 2 },
+      ],
     },
     {
-      id: 'mumbai',
-      city: 'Mumbai',
-      highlight: 'Oncology, Cardiac & Coastal Stays',
-      description: 'Leading clinical centers paired with international hospitality.',
+      id: 'page-medical',
+      slug: '/services/medical-travel-logistics',
+      name: 'Medical + Travel Landing',
+      status: 'published',
+      heroMediaId: 'media-panel-hospital',
+      sections: [
+        { id: 'sec-med-pathways', title: 'Two Patient Pathways', visible: true, order: 1 },
+        { id: 'sec-med-specs', title: 'Specialities Snapshot', visible: true, order: 2 },
+        { id: 'sec-med-travel', title: 'Connected Travel & Recovery', visible: true, order: 3 },
+      ],
     },
     {
-      id: 'rajasthan',
-      city: 'Jaipur & Udaipur',
-      highlight: 'Heritage Recovery & Cultural Tours',
-      description: 'Serene palace retreats ideal for companions and post-care leisure.',
-    },
-    {
-      id: 'south',
-      city: 'Chennai & Bengaluru',
-      highlight: 'Transplant, Orthopedics & Wellness',
-      description: 'Renowned clinical precision surrounded by tranquil garden cities.',
+      id: 'page-travel',
+      slug: '/services/travel-logistics',
+      name: 'Only Travel Logistics Landing',
+      status: 'published',
+      heroMediaId: 'media-travel-jaipur',
+      sections: [
+        { id: 'sec-trv-hero', title: 'Travel Hero & Plan Trip CTA', visible: true, order: 1 },
+        { id: 'sec-trv-dest', title: 'Popular Indian Destinations', visible: true, order: 2 },
+        { id: 'sec-trv-services', title: 'Logistics & Packages', visible: true, order: 3 },
+        { id: 'sec-trv-faq', title: 'Travel FAQs & Enquiry', visible: true, order: 4 },
+      ],
     },
   ],
+
+  mediaLibrary: MEDIA_DEFAULTS,
+  medical: MEDICAL_DEFAULTS,
+  travel: TRAVEL_DEFAULTS,
+  admin: ADMIN_DEFAULTS,
+
+  // Kept at top-level for existing homepage components
+  destinations: TRAVEL_DEFAULTS.destinations,
 };

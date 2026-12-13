@@ -1,9 +1,17 @@
 import { Link } from 'react-router-dom';
 import './BrandLogo.scss';
 
-export default function BrandLogo({ name = 'MedicureTour', tagline = 'Travel • Heal • Explore' }) {
+export default function BrandLogo({
+  name = 'MedicureTour',
+  tagline = 'Travel • Heal • Explore',
+  variant = 'light',
+}) {
   return (
-    <Link to="/" className="brand-logo" aria-label={`${name} Home`}>
+    <Link
+      to="/"
+      className={`brand-logo ${variant === 'dark' ? 'brand-logo--dark' : ''}`}
+      aria-label={`${name} Home`}
+    >
       <span className="brand-logo__emblem" aria-hidden="true">
         <svg viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg">
           {/* Original lotus & care emblem */}

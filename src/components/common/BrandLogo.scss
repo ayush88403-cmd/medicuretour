@@ -42,4 +42,15 @@
     opacity: 0.88;
     margin-top: 2px;
   }
+
+  &--dark {
+    .brand-logo__name {
+      color: $med-ink;
+    }
+
+    .brand-logo__tagline {
+      color: $med-blue;
+      opacity: 0.92;
+    }
+  }
 }

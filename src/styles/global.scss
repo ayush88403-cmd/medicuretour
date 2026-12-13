@@ -72,3 +72,40 @@ img {
   outline: 2px solid $color-gold;
   outline-offset: 3px;
 }
+
+/* Theme Shell Scopes */
+.theme-home {
+  background-color: $color-bg-deep;
+  color: $color-text-primary;
+  min-height: 100vh;
+}
+
+.theme-medical {
+  background-color: $med-bg;
+  color: $med-ink;
+  min-height: 100vh;
+
+  :focus-visible {
+    outline-color: $med-blue;
+  }
+}
+
+.theme-travel {
+  background-color: $trv-bg;
+  color: $trv-ink;
+  min-height: 100vh;
+
+  :focus-visible {
+    outline-color: $trv-terracotta;
+  }
+}
+
+.theme-admin {
+  background-color: $adm-bg;
+  color: $adm-ink;
+  min-height: 100vh;
+
+  :focus-visible {
+    outline-color: $adm-accent;
+  }
+}
