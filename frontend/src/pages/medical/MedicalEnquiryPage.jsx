@@ -31,7 +31,7 @@ const medicalEnquirySchema = z.object({
 
 export default function MedicalEnquiryPage() {
   const [searchParams] = useSearchParams();
-  const { cms, resolveMedia, updateCmsSection, isRemoteConnected } = useCms();
+  const { cms, resolveMedia } = useCms();
 
   const enquiryHero = cms.medical.pageConfig.enquiryHero;
   const heroMedia = resolveMedia(enquiryHero.heroMediaId);
@@ -104,45 +104,7 @@ export default function MedicalEnquiryPage() {
       attachedFiles.forEach((file) => formData.append('medicalDocuments', file));
 
       const response = await submitMedicalEnquiry(formData);
-      const refId = response.referenceId || `MED-${Date.now()}`;
-
-      updateCmsSection(
-        (prev) => ({
-          ...prev,
-          admin: {
-            ...prev.admin,
-            sampleMedicalEnquiries: [
-              {
-                id: refId,
-                pathway,
-                patientName: values.patientName,
-                country: `${values.city}, ${values.country}`,
-                email: values.email,
-                phone: values.phone,
-                specialityId: values.specialityId || '',
-                hospitalId: values.hospitalId || '',
-                doctorId: values.doctorId || '',
-                treatmentId: values.treatmentId || '',
-                preferredLocation: values.preferredLocation || '',
-                budgetRange: values.budgetRange || '',
-                problemSummary: values.problemSummary,
-                hasPrivateDocuments: attachedFiles.length > 0,
-                privateDocumentNote:
-                  attachedFiles.length > 0
-                    ? `${attachedFiles.length} document(s) staged for private medical storage`
-                    : 'No documents attached',
-                status: 'New Enquiry — Pending Coordinator Review',
-                createdAt: new Date().toISOString().slice(0, 10),
-                isSampleData: !isRemoteConnected,
-              },
-              ...(prev.admin.sampleMedicalEnquiries || []),
-            ],
-          },
-        }),
-        { publish: true, auditAction: `Logged medical enquiry ${refId}` }
-      );
-
-      setSubmittedResult({ refId, mode: response.mode });
+      setSubmittedResult({ refId: response.referenceId });
     } catch (err) {
       setErrorMsg(err.message || 'Could not submit medical enquiry.');
     }
@@ -210,13 +172,6 @@ export default function MedicalEnquiryPage() {
                   Our coordination team will review your enquiry, liaise with relevant hospitals,
                   and share suitable options and availability for your decision.
                 </p>
-                {!isRemoteConnected && (
-                  <p className="med-enquiry-note">
-                    Preview note: Backend API (`VITE_API_BASE_URL`) is not connected yet, so this
-                    submission appears in the local Admin CMS session preview without persistent
-                    server storage.
-                  </p>
-                )}
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
                   <Link
                     to="/services/medical-travel-logistics"
@@ -224,8 +179,8 @@ export default function MedicalEnquiryPage() {
                   >
                     Return to Medical Overview
                   </Link>
-                  <Link to="/admin/enquiries" className="med-btn med-btn--outline">
-                    View in Admin CMS
+                  <Link to="/medical/hospitals" className="med-btn med-btn--outline">
+                    Browse Hospitals
                   </Link>
                 </div>
               </div>

@@ -58,7 +58,7 @@ export default function InquiryModal({ isOpen, initialServiceType, onClose }) {
     setSubmitError('');
     try {
       const response = await submitInquiry(values);
-      setSubmittedRef(response.referenceId || 'CONFIRMED');
+      setSubmittedRef(response.referenceId);
       reset();
     } catch (err) {
       setSubmitError(err.message || 'Unable to submit enquiry.');

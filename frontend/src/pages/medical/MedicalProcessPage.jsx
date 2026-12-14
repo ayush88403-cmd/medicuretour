@@ -57,7 +57,7 @@ export default function MedicalProcessPage() {
               <h2 style={{ fontSize: '1.3rem' }}>Confirmation &amp; Payment Readiness Policy</h2>
             </div>
             <p style={{ fontSize: '0.92rem', color: '#43556b', maxWidth: '72ch' }}>
-              {cms.admin.paymentConfig.refundPolicySummary}
+              {cms.medical.pageConfig.paymentPolicySummary}
             </p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
               <Link to="/medical/enquiry?mode=guided" className="med-btn med-btn--primary">

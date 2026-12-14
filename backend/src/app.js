@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
 import rateLimit from 'express-rate-limit';
 import { getEnvConfig } from './config/env.js';
 import { createRequestLogger } from './middleware/requestLogger.js';
@@ -8,7 +9,11 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import healthRoutes from './routes/healthRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import publicRoutes from './routes/publicRoutes.js';
-import adminRoutes from './routes/adminRoutes.js';
+import coordinatorRoutes from './routes/coordinatorRoutes.js';
+import paymentRoutes from './routes/paymentRoutes.js';
+import invoiceRoutes from './routes/invoiceRoutes.js';
+import refundRoutes from './routes/refundRoutes.js';
+import webhookRoutes from './routes/webhookRoutes.js';
 
 export function createApp(customConfig = {}) {
   const env = { ...getEnvConfig(), ...customConfig };
@@ -21,7 +26,6 @@ export function createApp(customConfig = {}) {
   app.use(
     cors({
       origin(origin, callback) {
-        // Allow server-to-server, curl, or same-origin requests with no Origin header
         if (!origin) return callback(null, true);
         if (env.corsAllowlist.includes(origin)) {
           return callback(null, true);
@@ -42,6 +46,11 @@ export function createApp(customConfig = {}) {
   );
 
   app.use(createRequestLogger(env.NODE_ENV));
+
+  // Mount raw-body webhooks BEFORE express.json() so HMAC verification uses untouched bytes
+  app.use('/api/v1/webhooks', webhookRoutes);
+
+  app.use(cookieParser());
   app.use(express.json({ limit: '2mb' }));
   app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 
@@ -49,7 +58,10 @@ export function createApp(customConfig = {}) {
   app.use('/api/v1', healthRoutes);
   app.use('/api/v1/auth', authRoutes);
   app.use('/api/v1', publicRoutes);
-  app.use('/api/v1/admin', adminRoutes);
+  app.use('/api/v1/payments', paymentRoutes);
+  app.use('/api/v1/invoices', invoiceRoutes);
+  app.use('/api/v1/refunds', refundRoutes);
+  app.use('/api/v1/coordinator', coordinatorRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

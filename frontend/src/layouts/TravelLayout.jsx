@@ -14,7 +14,7 @@ const TRAVEL_NAV = [
 ];
 
 export default function TravelLayout({ children }) {
-  const { cms } = useCms();
+  const { cms, catalogLoading, catalogError, refreshCatalog } = useCms();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -25,7 +25,6 @@ export default function TravelLayout({ children }) {
           <div className="travel-topbar__links">
             <Link to="/">Main Home</Link>
             <Link to="/services/medical-travel-logistics">Medical + Travel</Link>
-            <Link to="/admin">Admin CMS</Link>
           </div>
         </div>
       </div>
@@ -85,7 +84,24 @@ export default function TravelLayout({ children }) {
         )}
       </header>
 
-      <main className="travel-main">{children}</main>
+      <main className="travel-main">
+        {catalogLoading && (
+          <div className="trv-api-status trv-api-status--loading" role="status">
+            <div className="container">Syncing India travel catalog from server...</div>
+          </div>
+        )}
+        {!catalogLoading && catalogError && (
+          <div className="trv-api-status trv-api-status--error" role="alert">
+            <div className="container trv-api-status__row">
+              <span>Live travel catalog unavailable ({catalogError}). Showing local sample reference records.</span>
+              <button type="button" onClick={refreshCatalog}>
+                Retry
+              </button>
+            </div>
+          </div>
+        )}
+        {children}
+      </main>
 
       <footer className="travel-footer">
         <div className="container travel-footer__grid">

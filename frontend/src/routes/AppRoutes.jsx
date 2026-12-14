@@ -32,9 +32,7 @@ const TravelDestinationsPage = lazy(() => import('@/pages/travel/TravelDestinati
 const TravelDestinationDetailPage = lazy(() =>
   import('@/pages/travel/TravelDestinationDetailPage')
 );
-
-// Admin CMS Portal (Light Dashboard Theme)
-const AdminDashboardPage = lazy(() => import('@/pages/admin/AdminDashboardPage'));
+const QuotationPaymentPage = lazy(() => import('@/pages/payment/QuotationPaymentPage'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -132,9 +130,8 @@ export default function AppRoutes() {
             <Route path="/travel/destinations" element={<TravelDestinationsPage />} />
             <Route path="/travel/destinations/:slug" element={<TravelDestinationDetailPage />} />
 
-            {/* Admin CMS Portal */}
-            <Route path="/admin" element={<AdminDashboardPage />} />
-            <Route path="/admin/:module" element={<AdminDashboardPage />} />
+            {/* Quotation Payment Checkout */}
+            <Route path="/payment" element={<QuotationPaymentPage />} />
 
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

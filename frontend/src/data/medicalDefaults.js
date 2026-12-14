@@ -221,6 +221,8 @@ export const MEDICAL_DEFAULTS = {
           'Gentle city excursions arranged strictly after medical clearance and only when appropriate for your recovery stage.',
       },
     ],
+    paymentPolicySummary:
+      'Payments are requested strictly after hospital availability and travel itinerary are confirmed with the patient. All transactions are verified server-side.',
   },
 
   specialities: [

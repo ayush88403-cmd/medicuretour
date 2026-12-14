@@ -4,12 +4,12 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { ArrowRight, CheckCircle2, Info } from 'lucide-react';
-import { useCms } from '@/context/CmsContext';
 import { submitMedicalEnquiry } from '@/services/cmsService';
 import './QuickMedicalEnquiryCard.scss';
 
 const quickEnquirySchema = z.object({
   patientName: z.string().min(2, 'Enter patient name'),
+  email: z.string().email('Enter a valid email address'),
   country: z.string().min(2, 'Enter country'),
   city: z.string().min(2, 'Enter city'),
   phone: z.string().min(6, 'Enter valid phone / WhatsApp'),
@@ -21,7 +21,6 @@ export default function QuickMedicalEnquiryCard({
   subheading = 'Share your details for a coordinator review.',
   ctaLabel = 'Request Coordinator Review',
 }) {
-  const { updateCmsSection, isRemoteConnected } = useCms();
   const [pathway, setPathway] = useState('guided');
   const [submittedRef, setSubmittedRef] = useState(null);
   const [submitErr, setSubmitErr] = useState('');
@@ -35,6 +34,7 @@ export default function QuickMedicalEnquiryCard({
     resolver: zodResolver(quickEnquirySchema),
     defaultValues: {
       patientName: '',
+      email: '',
       country: '',
       city: '',
       phone: '',
@@ -49,47 +49,11 @@ export default function QuickMedicalEnquiryCard({
       Object.entries({
         ...values,
         pathway,
-        email: 'callback-requested@medicuretour.local',
         preferredLocation: values.city,
       }).forEach(([k, v]) => fd.append(k, String(v)));
 
       const res = await submitMedicalEnquiry(fd);
-      const refId = res.referenceId || `MED-${Date.now()}`;
-
-      updateCmsSection(
-        (prev) => ({
-          ...prev,
-          admin: {
-            ...prev.admin,
-            sampleMedicalEnquiries: [
-              {
-                id: refId,
-                pathway,
-                patientName: values.patientName,
-                country: `${values.city}, ${values.country}`,
-                email: 'Phone / WhatsApp callback requested',
-                phone: values.phone,
-                specialityId: '',
-                hospitalId: '',
-                doctorId: '',
-                treatmentId: '',
-                preferredLocation: values.city,
-                budgetRange: 'To be discussed',
-                problemSummary: values.problemSummary,
-                hasPrivateDocuments: false,
-                privateDocumentNote: 'Initial quick enquiry',
-                status: 'New Enquiry — Pending Coordinator Review',
-                createdAt: new Date().toISOString().slice(0, 10),
-                isSampleData: !isRemoteConnected,
-              },
-              ...(prev.admin.sampleMedicalEnquiries || []),
-            ],
-          },
-        }),
-        { publish: true, auditAction: `Logged quick medical enquiry ${refId}` }
-      );
-
-      setSubmittedRef(refId);
+      setSubmittedRef(res.referenceId);
       reset();
     } catch (err) {
       setSubmitErr(err.message || 'Unable to log enquiry.');
@@ -106,12 +70,6 @@ export default function QuickMedicalEnquiryCard({
             Our medical coordination desk will review your request and follow up with suitable
             hospital and specialist options.
           </p>
-          {!isRemoteConnected && (
-            <span className="quick-med-card__preview-note">
-              Preview Mode: Visible in Admin CMS session; connect backend API for persistent DB
-              storage.
-            </span>
-          )}
           <div className="quick-med-card__success-actions">
             <button
               type="button"
@@ -182,6 +140,17 @@ export default function QuickMedicalEnquiryCard({
                 />
                 {errors.city && <span>{errors.city.message}</span>}
               </div>
+            </div>
+
+            <div className="quick-med-card__field">
+              <label htmlFor="qm-email">Email Address *</label>
+              <input
+                id="qm-email"
+                type="email"
+                placeholder="you@example.com"
+                {...register('email')}
+              />
+              {errors.email && <span>{errors.email.message}</span>}
             </div>
 
             <div className="quick-med-card__field">

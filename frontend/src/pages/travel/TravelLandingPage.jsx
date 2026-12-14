@@ -27,11 +27,12 @@ const travelSchema = z.object({
 });
 
 export default function TravelLandingPage() {
-  const { cms, resolveMedia, updateCmsSection, isRemoteConnected } = useCms();
+  const { cms, resolveMedia } = useCms();
   const { pageConfig, destinations, hotels, transportServices, travelPackages, faqs } = cms.travel;
   const heroMedia = resolveMedia(pageConfig.heroMediaId);
   const [openFaq, setOpenFaq] = useState(faqs[0]?.id || null);
   const [submittedRef, setSubmittedRef] = useState(null);
+  const [submitError, setSubmitError] = useState('');
 
   const {
     register,
@@ -56,38 +57,14 @@ export default function TravelLandingPage() {
   });
 
   const onSubmit = async (values) => {
-    const res = await submitTravelEnquiry(values);
-    const refId = res.referenceId || `TRV-${Date.now()}`;
-
-    updateCmsSection(
-      (prev) => ({
-        ...prev,
-        admin: {
-          ...prev.admin,
-          sampleTravelEnquiries: [
-            {
-              id: refId,
-              travelerName: values.travelerName,
-              email: values.email,
-              destination: values.destination,
-              arrivalDate: values.arrivalDate,
-              departureDate: values.departureDate,
-              travelersCount: values.travelersCount,
-              accommodationPreference: values.accommodationPreference,
-              transportNeeds: values.transportNeeds,
-              status: 'Proposal Pending',
-              createdAt: new Date().toISOString().slice(0, 10),
-              isSampleData: !isRemoteConnected,
-            },
-            ...(prev.admin.sampleTravelEnquiries || []),
-          ],
-        },
-      }),
-      { publish: true, auditAction: `Logged travel enquiry ${refId}` }
-    );
-
-    setSubmittedRef(refId);
-    reset();
+    setSubmitError('');
+    try {
+      const res = await submitTravelEnquiry(values);
+      setSubmittedRef(res.referenceId);
+      reset();
+    } catch (err) {
+      setSubmitError(err.message || 'Unable to submit travel enquiry.');
+    }
   };
 
   return (
@@ -399,6 +376,12 @@ export default function TravelLandingPage() {
                   <input id="phone" type="tel" {...register('phone')} />
                   {errors.phone && <span>{errors.phone.message}</span>}
                 </div>
+
+                {submitError && (
+                  <p style={{ color: '#b91c1c', fontSize: '0.85rem', fontWeight: 600 }}>
+                    {submitError}
+                  </p>
+                )}
 
                 <button type="submit" className="trv-btn trv-btn--primary" disabled={isSubmitting}>
                   {isSubmitting ? 'Sending...' : 'Submit Travel Enquiry'}

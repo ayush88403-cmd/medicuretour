@@ -1,51 +1,23 @@
 import express from 'express';
-import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
-import { User } from '../models/index.js';
+import rateLimit from 'express-rate-limit';
+import { getCurrentUser, login, logout, refresh } from '../controllers/authController.js';
 import { authenticateJwt } from '../middleware/auth.js';
+import { validate } from '../middleware/validate.js';
 import { loginSchema } from '../validators/authValidator.js';
 
 const router = express.Router();
 
-router.post('/login', async (req, res, next) => {
-  try {
-    const parsed = loginSchema.safeParse(req.body);
-    if (!parsed.success) {
-      return res.status(400).json({ message: 'Valid email and password are required.' });
-    }
-
-    const user = await User.findOne({ email: parsed.data.email, active: true });
-    if (!user) {
-      return res.status(401).json({ message: 'Invalid credentials.' });
-    }
-
-    const valid = await bcrypt.compare(parsed.data.password, user.passwordHash);
-    if (!valid) {
-      return res.status(401).json({ message: 'Invalid credentials.' });
-    }
-
-    const token = jwt.sign(
-      { sub: user._id.toString(), email: user.email, role: user.role },
-      process.env.JWT_SECRET,
-      { expiresIn: '12h' }
-    );
-
-    return res.json({
-      token,
-      user: {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-        role: user.role,
-      },
-    });
-  } catch (err) {
-    return next(err);
-  }
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 15,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: 'Too many authentication attempts. Please try again later.' },
 });
 
-router.get('/me', authenticateJwt, async (req, res) => {
-  res.json({ user: req.user });
-});
+router.post('/login', authLimiter, validate({ body: loginSchema }), login);
+router.post('/refresh', authLimiter, refresh);
+router.post('/logout', logout);
+router.get('/me', authenticateJwt, getCurrentUser);
 
 export default router;

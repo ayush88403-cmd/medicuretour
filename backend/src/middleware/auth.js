@@ -1,15 +1,22 @@
 import jwt from 'jsonwebtoken';
+import { getEnvConfig } from '../config/env.js';
 
 export function authenticateJwt(req, res, next) {
   const authHeader = req.headers.authorization || '';
-  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
+  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : null;
 
   if (!token) {
     return res.status(401).json({ message: 'Authentication token required' });
   }
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const { JWT_SECRET } = getEnvConfig();
+    const decoded = jwt.verify(token, JWT_SECRET);
+
+    if (decoded.type !== 'access') {
+      return res.status(401).json({ message: 'Invalid token type' });
+    }
+
     req.user = decoded;
     return next();
   } catch {

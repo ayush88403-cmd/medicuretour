@@ -16,7 +16,7 @@ const MEDICAL_NAV = [
 ];
 
 export default function MedicalLayout({ children }) {
-  const { cms } = useCms();
+  const { cms, catalogLoading, catalogError, refreshCatalog } = useCms();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -33,7 +33,6 @@ export default function MedicalLayout({ children }) {
           <div className="medical-topbar__links">
             <Link to="/">Main Home</Link>
             <Link to="/services/travel-logistics">Only Travel Logistics</Link>
-            <Link to="/admin">Admin CMS</Link>
           </div>
         </div>
       </div>
@@ -95,7 +94,24 @@ export default function MedicalLayout({ children }) {
         )}
       </header>
 
-      <main className="medical-main">{children}</main>
+      <main className="medical-main">
+        {catalogLoading && (
+          <div className="med-api-status med-api-status--loading" role="status">
+            <div className="container">Syncing medical catalog from server...</div>
+          </div>
+        )}
+        {!catalogLoading && catalogError && (
+          <div className="med-api-status med-api-status--error" role="alert">
+            <div className="container med-api-status__row">
+              <span>Live catalog unavailable ({catalogError}). Showing local sample reference records.</span>
+              <button type="button" onClick={refreshCatalog}>
+                Retry
+              </button>
+            </div>
+          </div>
+        )}
+        {children}
+      </main>
 
       <footer className="medical-footer">
         <div className="container medical-footer__grid">

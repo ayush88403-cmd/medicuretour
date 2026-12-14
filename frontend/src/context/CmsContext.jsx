@@ -1,96 +1,122 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { CMS_DEFAULTS } from '@/data/cmsDefaults';
-import { HAS_REMOTE_API } from '@/services/cmsService';
+import { fetchCatalogBootstrap, HAS_REMOTE_API } from '@/services/cmsService';
 
 const CmsContext = createContext(null);
 
-export function CmsProvider({ children }) {
-  const [cmsState, setCmsState] = useState(CMS_DEFAULTS);
-  const [draftState, setDraftState] = useState(CMS_DEFAULTS);
-  const [hasUnpublishedDraft, setHasUnpublishedDraft] = useState(false);
+function pickNonEmptyCatalog(remoteList, fallbackList) {
+  return Array.isArray(remoteList) && remoteList.length > 0 ? remoteList : fallbackList;
+}
 
-  const appendAudit = useCallback((actor, action) => {
-    const entry = {
-      id: `log-${Date.now()}`,
-      actor: actor || 'Admin Preview',
-      action,
-      timestamp: new Date().toLocaleString(),
-    };
-    setCmsState((prev) => ({
-      ...prev,
-      admin: {
-        ...prev.admin,
-        auditLogs: [entry, ...(prev.admin?.auditLogs || [])],
-      },
-    }));
+export function CmsProvider({ children }) {
+  const [remoteCatalog, setRemoteCatalog] = useState(null);
+  const [catalogLoading, setCatalogLoading] = useState(HAS_REMOTE_API);
+  const [catalogError, setCatalogError] = useState('');
+  const [isRemoteConnected, setIsRemoteConnected] = useState(false);
+
+  const loadBootstrap = useCallback(async () => {
+    if (!HAS_REMOTE_API) {
+      setCatalogLoading(false);
+      setIsRemoteConnected(false);
+      setCatalogError('Backend API URL (VITE_API_BASE_URL) is not configured.');
+      return;
+    }
+
+    setCatalogLoading(true);
+    setCatalogError('');
+    try {
+      const normalized = await fetchCatalogBootstrap();
+      setRemoteCatalog(normalized);
+      setIsRemoteConnected(true);
+    } catch (err) {
+      setIsRemoteConnected(false);
+      setCatalogError(err?.message || 'Unable to load catalog data from backend API.');
+    } finally {
+      setCatalogLoading(false);
+    }
   }, []);
 
-  /**
-   * Updates draft CMS content. Can be published immediately or staged as draft.
-   */
-  const updateCmsSection = useCallback(
-    (updater, { publish = true, auditAction = 'Updated CMS content' } = {}) => {
-      setDraftState((prev) => {
-        const next = typeof updater === 'function' ? updater(prev) : { ...prev, ...updater };
-        if (publish) {
-          setCmsState(next);
-          setHasUnpublishedDraft(false);
-        } else {
-          setHasUnpublishedDraft(true);
-        }
-        return next;
-      });
-      appendAudit('Admin Desk', publish ? `${auditAction} (Published)` : `${auditAction} (Draft)`);
-    },
-    [appendAudit]
-  );
+  useEffect(() => {
+    loadBootstrap();
+  }, [loadBootstrap]);
 
-  const publishDraft = useCallback(() => {
-    setCmsState(draftState);
-    setHasUnpublishedDraft(false);
-    appendAudit('Admin Desk', 'Published staged CMS draft changes');
-  }, [appendAudit, draftState]);
+  const hasLiveCatalog = useMemo(() => {
+    if (!remoteCatalog) return false;
+    const med = remoteCatalog.medical || {};
+    const trv = remoteCatalog.travel || {};
+    return (
+      (med.specialities?.length || 0) > 0 ||
+      (med.treatments?.length || 0) > 0 ||
+      (med.hospitals?.length || 0) > 0 ||
+      (med.doctors?.length || 0) > 0 ||
+      (trv.destinations?.length || 0) > 0 ||
+      (trv.travelPackages?.length || 0) > 0
+    );
+  }, [remoteCatalog]);
 
-  const discardDraft = useCallback(() => {
-    setDraftState(cmsState);
-    setHasUnpublishedDraft(false);
-  }, [cmsState]);
+  const cms = useMemo(() => {
+    if (!remoteCatalog) {
+      return CMS_DEFAULTS;
+    }
 
-  const resolveMedia = useCallback(
-    (mediaId, fallbackUrl) => {
-      const found = cmsState.mediaLibrary.find((item) => item.id === mediaId);
-      if (found) return found;
-      return {
-        id: mediaId || 'fallback',
-        title: 'Placeholder Image',
-        url: fallbackUrl || cmsState.mediaLibrary[0]?.url,
-        fallbackUrl: cmsState.mediaLibrary[0]?.fallbackUrl,
-        alt: 'MedicureTour visual asset',
-        isPlaceholder: true,
-        attribution: 'Awaiting client media',
-      };
-    },
-    [cmsState.mediaLibrary]
-  );
+    const medRemote = remoteCatalog.medical || {};
+    const trvRemote = remoteCatalog.travel || {};
+
+    return {
+      ...CMS_DEFAULTS,
+      medical: {
+        ...CMS_DEFAULTS.medical,
+        specialities: pickNonEmptyCatalog(medRemote.specialities, CMS_DEFAULTS.medical.specialities),
+        treatments: pickNonEmptyCatalog(medRemote.treatments, CMS_DEFAULTS.medical.treatments),
+        hospitals: pickNonEmptyCatalog(medRemote.hospitals, CMS_DEFAULTS.medical.hospitals),
+        doctors: pickNonEmptyCatalog(medRemote.doctors, CMS_DEFAULTS.medical.doctors),
+        waitingPeriods: pickNonEmptyCatalog(
+          medRemote.waitingPeriods,
+          CMS_DEFAULTS.medical.waitingPeriods
+        ),
+      },
+      travel: {
+        ...CMS_DEFAULTS.travel,
+        destinations: pickNonEmptyCatalog(trvRemote.destinations, CMS_DEFAULTS.travel.destinations),
+        travelPackages: pickNonEmptyCatalog(
+          trvRemote.travelPackages,
+          CMS_DEFAULTS.travel.travelPackages
+        ),
+      },
+    };
+  }, [remoteCatalog]);
+
+  const resolveMedia = useCallback((mediaId, fallbackUrl) => {
+    const found = CMS_DEFAULTS.mediaLibrary.find((item) => item.id === mediaId);
+    if (found) return found;
+    return {
+      id: mediaId || 'fallback',
+      title: 'Placeholder Image',
+      url: fallbackUrl || CMS_DEFAULTS.mediaLibrary[0]?.url,
+      fallbackUrl: CMS_DEFAULTS.mediaLibrary[0]?.fallbackUrl,
+      alt: 'MedicureTour visual asset',
+      isPlaceholder: true,
+      attribution: 'Awaiting client media',
+    };
+  }, []);
 
   const value = useMemo(
     () => ({
-      cms: cmsState,
-      draftCms: draftState,
-      hasUnpublishedDraft,
-      isRemoteConnected: HAS_REMOTE_API,
-      updateCmsSection,
-      publishDraft,
-      discardDraft,
+      cms,
+      isRemoteConnected,
+      hasLiveCatalog,
+      catalogLoading,
+      catalogError,
+      refreshCatalog: loadBootstrap,
       resolveMedia,
     }),
     [
-      cmsState,
-      draftState,
-      hasUnpublishedDraft,
-      updateCmsSection,
-      publishDraft,
-      discardDraft,
+      cms,
+      isRemoteConnected,
+      hasLiveCatalog,
+      catalogLoading,
+      catalogError,
+      loadBootstrap,
       resolveMedia,
     ]
   );

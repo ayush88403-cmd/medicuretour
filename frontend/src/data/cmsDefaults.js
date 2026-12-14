@@ -1,11 +1,10 @@
 import { MEDIA_DEFAULTS } from './mediaDefaults';
 import { MEDICAL_DEFAULTS } from './medicalDefaults';
 import { TRAVEL_DEFAULTS } from './travelDefaults';
-import { ADMIN_DEFAULTS } from './adminDefaults';
 
 /**
- * Unified CMS-ready default content schema for MedicureTour.
- * Preserves all existing homepage keys while powering Medical, Travel, and Admin CMS routes.
+ * Default content configuration for MedicureTour.
+ * Preserves all existing homepage keys while powering Medical and Travel experiences.
  */
 export const CMS_DEFAULTS = {
   seo: {
@@ -191,49 +190,9 @@ export const CMS_DEFAULTS = {
     },
   ],
 
-  pages: [
-    {
-      id: 'page-home',
-      slug: '/',
-      name: 'Homepage',
-      status: 'published',
-      heroMediaId: 'media-hero-taj',
-      sections: [
-        { id: 'sec-hero', title: 'Hero & Primary Pathways', visible: true, order: 1 },
-        { id: 'sec-details', title: 'Tailored Assistance Breakdown', visible: true, order: 2 },
-      ],
-    },
-    {
-      id: 'page-medical',
-      slug: '/services/medical-travel-logistics',
-      name: 'Medical + Travel Landing',
-      status: 'published',
-      heroMediaId: 'media-panel-hospital',
-      sections: [
-        { id: 'sec-med-pathways', title: 'Two Patient Pathways', visible: true, order: 1 },
-        { id: 'sec-med-specs', title: 'Specialities Snapshot', visible: true, order: 2 },
-        { id: 'sec-med-travel', title: 'Connected Travel & Recovery', visible: true, order: 3 },
-      ],
-    },
-    {
-      id: 'page-travel',
-      slug: '/services/travel-logistics',
-      name: 'Only Travel Logistics Landing',
-      status: 'published',
-      heroMediaId: 'media-travel-jaipur',
-      sections: [
-        { id: 'sec-trv-hero', title: 'Travel Hero & Plan Trip CTA', visible: true, order: 1 },
-        { id: 'sec-trv-dest', title: 'Popular Indian Destinations', visible: true, order: 2 },
-        { id: 'sec-trv-services', title: 'Logistics & Packages', visible: true, order: 3 },
-        { id: 'sec-trv-faq', title: 'Travel FAQs & Enquiry', visible: true, order: 4 },
-      ],
-    },
-  ],
-
   mediaLibrary: MEDIA_DEFAULTS,
   medical: MEDICAL_DEFAULTS,
   travel: TRAVEL_DEFAULTS,
-  admin: ADMIN_DEFAULTS,
 
   // Kept at top-level for existing homepage components
   destinations: TRAVEL_DEFAULTS.destinations,

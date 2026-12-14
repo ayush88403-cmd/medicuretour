@@ -237,3 +237,36 @@
     }
   }
 }
+
+.trv-api-status {
+  padding: 8px 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-bottom: 1px solid $trv-border;
+
+  &--loading {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  &--error {
+    background: #fffbeb;
+    color: #92400e;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    button {
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid currentColor;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+  }
+}

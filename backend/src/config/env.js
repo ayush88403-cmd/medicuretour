@@ -8,15 +8,15 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(5000),
   MONGODB_URI: z.string().optional().default(''),
   JWT_SECRET: z.string().optional().default(''),
-  JWT_EXPIRES_IN: z.string().default('12h'),
+  JWT_ACCESS_EXPIRES_IN: z.string().default('15m'),
+  JWT_REFRESH_TTL_DAYS: z.coerce.number().int().min(1).max(90).default(7),
   CORS_ORIGIN: z
     .string()
     .default('http://localhost:5173,https://medicuretour-2a6g.vercel.app'),
-  CLOUDINARY_CLOUD_NAME: z.string().optional().default(''),
-  CLOUDINARY_API_KEY: z.string().optional().default(''),
-  CLOUDINARY_API_SECRET: z.string().optional().default(''),
   PRIVATE_MEDICAL_DOCS_DIR: z.string().default('./private_medical_uploads'),
-  PAYMENT_WEBHOOK_SECRET: z.string().optional().default(''),
+  RAZORPAY_KEY_ID: z.string().optional().default(''),
+  RAZORPAY_KEY_SECRET: z.string().optional().default(''),
+  RAZORPAY_WEBHOOK_SECRET: z.string().optional().default(''),
 });
 
 export function parseCorsAllowlist(rawOrigins) {
@@ -38,7 +38,11 @@ export function getEnvConfig() {
 export function validateStartupEnv(config = getEnvConfig()) {
   const missing = [];
   if (!config.MONGODB_URI) missing.push('MONGODB_URI');
-  if (!config.JWT_SECRET || config.JWT_SECRET.startsWith('replace-with')) {
+  if (
+    !config.JWT_SECRET ||
+    config.JWT_SECRET.startsWith('replace-with') ||
+    config.JWT_SECRET.length < 32
+  ) {
     missing.push('JWT_SECRET');
   }
   return {
