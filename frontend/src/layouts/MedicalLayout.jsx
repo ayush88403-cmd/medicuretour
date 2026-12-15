@@ -9,14 +9,12 @@ const MEDICAL_NAV = [
   { label: 'Overview', to: '/services/medical-travel-logistics', end: true },
   { label: 'Specialities', to: '/medical/specialities' },
   { label: 'Treatments', to: '/medical/treatments' },
-  { label: 'Hospitals', to: '/medical/hospitals' },
-  { label: 'Doctors', to: '/medical/doctors' },
   { label: 'Process', to: '/medical/process' },
   { label: 'Travel Support', to: '/medical/travel-assistance' },
 ];
 
 export default function MedicalLayout({ children }) {
-  const { cms, catalogLoading, catalogError, refreshCatalog } = useCms();
+  const { cms } = useCms();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -26,8 +24,8 @@ export default function MedicalLayout({ children }) {
           <span className="medical-topbar__notice">
             <ShieldAlert size={14} aria-hidden="true" />
             <span>
-              International Patient Coordination · Sample hospital &amp; doctor entries are
-              labelled for verification
+              Medical Tourism Facilitation · Facilitating NABH-accredited care (subject to
+              verified accreditation &amp; arrangements)
             </span>
           </span>
           <div className="medical-topbar__links">
@@ -94,41 +92,25 @@ export default function MedicalLayout({ children }) {
         )}
       </header>
 
-      <main className="medical-main">
-        {catalogLoading && (
-          <div className="med-api-status med-api-status--loading" role="status">
-            <div className="container">Syncing medical catalog from server...</div>
-          </div>
-        )}
-        {!catalogLoading && catalogError && (
-          <div className="med-api-status med-api-status--error" role="alert">
-            <div className="container med-api-status__row">
-              <span>Live catalog unavailable ({catalogError}). Showing local sample reference records.</span>
-              <button type="button" onClick={refreshCatalog}>
-                Retry
-              </button>
-            </div>
-          </div>
-        )}
-        {children}
-      </main>
+      <main className="medical-main">{children}</main>
 
       <footer className="medical-footer">
         <div className="container medical-footer__grid">
           <div>
             <BrandLogo name={cms.brand.name} tagline={cms.brand.tagline} variant="dark" />
             <p className="medical-footer__copy">
-              Structured international patient coordination across accredited Indian hospitals,
-              combined with recovery-aware accommodation and transfers.
+              MedicureTour is a medical tourism facilitator—not a hospital or physician—connecting
+              international patients with suitable NABH-accredited hospital arrangements and
+              recovery-aware Indian travel logistics.
             </p>
           </div>
           <div>
-            <h4>Medical Discovery</h4>
+            <h4>Medical Facilitation</h4>
             <ul>
               <li><Link to="/medical/specialities">Medical Specialities</Link></li>
-              <li><Link to="/medical/treatments">Treatments &amp; Waiting Estimates</Link></li>
-              <li><Link to="/medical/hospitals">Hospital Directory</Link></li>
-              <li><Link to="/medical/doctors">Doctor Directory</Link></li>
+              <li><Link to="/medical/treatments">Treatments &amp; Pathways</Link></li>
+              <li><Link to="/medical/process">48h Assessment Process</Link></li>
+              <li><Link to="/medical/enquiry">Basic Enquiry Form</Link></li>
             </ul>
           </div>
           <div>
@@ -151,9 +133,15 @@ export default function MedicalLayout({ children }) {
         </div>
         <div className="container medical-footer__bottom">
           <p>
-            Coordination disclaimer: MedicureTour facilitates hospital/doctor discovery and travel
-            logistics. Waiting periods are agency estimates requiring hospital confirmation.
+            Facilitation disclaimer: MedicureTour is a medical tourism facilitator—not a hospital or
+            medical provider—and facilitates suitable NABH-accredited hospital arrangements subject
+            to verification.
           </p>
+          <nav className="medical-footer__legal" aria-label="Legal & Compliance Links">
+            <Link to="/privacy-policy">Privacy Policy</Link>
+            <Link to="/terms">Terms of Facilitation</Link>
+            <Link to="/medical-disclaimer">Medical Disclaimer</Link>
+          </nav>
         </div>
       </footer>
     </div>

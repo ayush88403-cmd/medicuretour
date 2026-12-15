@@ -21,6 +21,14 @@ export const CMS_DEFAULTS = {
     headquarters: 'New Delhi, India',
   },
 
+  whatsapp: {
+    number: (import.meta.env.VITE_WHATSAPP_NUMBER || '').trim(),
+    medicalMessage:
+      'Hello MedicureTour, I would like assistance planning medical treatment and travel logistics in India.',
+    travelMessage:
+      'Hello MedicureTour, I would like assistance planning travel logistics in India.',
+  },
+
   navigation: {
     items: [
       { id: 'home', label: 'Home', path: '/' },

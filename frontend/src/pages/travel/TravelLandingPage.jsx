@@ -3,28 +3,14 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import { ArrowRight, CheckCircle2, ChevronDown, MapPin } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ChevronDown, Lock, MapPin } from 'lucide-react';
 import { useCms } from '@/context/CmsContext';
 import { submitTravelEnquiry } from '@/services/cmsService';
+import { travelEnquirySchema } from '@/utils/formSchemas';
 import TravelLayout from '@/layouts/TravelLayout';
 import DynamicIcon from '@/components/common/DynamicIcon';
 import SmartImage from '@/components/common/SmartImage';
 import './TravelLandingPage.scss';
-
-const travelSchema = z.object({
-  travelerName: z.string().min(2, 'Please enter your name'),
-  email: z.string().email('Please enter a valid email'),
-  phone: z.string().min(6, 'Please enter a valid contact number'),
-  destination: z.string().min(2, 'Please select or enter a destination'),
-  arrivalDate: z.string().min(4, 'Please select an arrival date'),
-  departureDate: z.string().min(4, 'Please select a departure date'),
-  travelersCount: z.coerce.number().min(1, 'At least 1 traveler'),
-  accommodationPreference: z.string().min(2, 'Select accommodation preference'),
-  transportNeeds: z.string().min(2, 'Select transport preference'),
-  sightseeingInterests: z.string().optional(),
-  budget: z.string().optional(),
-});
 
 export default function TravelLandingPage() {
   const { cms, resolveMedia } = useCms();
@@ -40,7 +26,7 @@ export default function TravelLandingPage() {
     reset,
     formState: { errors, isSubmitting },
   } = useForm({
-    resolver: zodResolver(travelSchema),
+    resolver: zodResolver(travelEnquirySchema),
     defaultValues: {
       travelerName: '',
       email: '',
@@ -53,6 +39,7 @@ export default function TravelLandingPage() {
       transportNeeds: 'Airport pickup & private chauffeur SUV',
       sightseeingInterests: 'Heritage monuments, local food & cultural walks',
       budget: '',
+      botcheck: false,
     },
   });
 
@@ -71,6 +58,10 @@ export default function TravelLandingPage() {
     <TravelLayout>
       <Helmet>
         <title>Only Travel Logistics | {cms.brand.name}</title>
+        <meta
+          name="description"
+          content="Private India travel logistics: airport transfers, vetted hotel stays, private chauffeur transport, intercity routes, and sightseeing packages."
+        />
       </Helmet>
 
       {/* Travel Hero */}
@@ -281,6 +272,14 @@ export default function TravelLandingPage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} className="trv-form" noValidate>
+                <input
+                  type="checkbox"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="sr-only-honeypot"
+                  aria-hidden="true"
+                  {...register('botcheck')}
+                />
                 <div className="trv-form__row">
                   <div className="trv-field">
                     <label htmlFor="destination">Preferred Destination(s)</label>
@@ -376,6 +375,14 @@ export default function TravelLandingPage() {
                   <input id="phone" type="tel" {...register('phone')} />
                   {errors.phone && <span>{errors.phone.message}</span>}
                 </div>
+
+                <p style={{ display: 'flex', alignItems: 'flex-start', gap: 6, fontSize: '0.78rem', color: '#5c5248' }}>
+                  <Lock size={13} style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span>
+                    Do not submit medical reports, prescriptions, identity documents or sensitive
+                    medical information through this form.
+                  </span>
+                </p>
 
                 {submitError && (
                   <p style={{ color: '#b91c1c', fontSize: '0.85rem', fontWeight: 600 }}>

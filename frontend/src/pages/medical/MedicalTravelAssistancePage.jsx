@@ -3,81 +3,72 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Info } from 'lucide-react';
 import { useCms } from '@/context/CmsContext';
 import MedicalLayout from '@/layouts/MedicalLayout';
-import DynamicIcon from '@/components/common/DynamicIcon';
-import SmartImage from '@/components/common/SmartImage';
+import { TravelServiceIllustration } from '@/components/medical/MedicalIllustrations';
+import './MedicalCatalogPages.scss';
 
 export default function MedicalTravelAssistancePage() {
-  const { cms, resolveMedia } = useCms();
+  const { cms } = useCms();
   const { medicalTravelHighlights, landing } = cms.medical.pageConfig;
   const travelSupportBanner = landing?.travelSupportBanner || {
-    eyebrow: 'CONNECTED TRAVEL & RECOVERY SUPPORT',
-    title: 'Travel Arrangements Built Around Your Clinical Schedule',
+    eyebrow: 'MEDICAL TRAVEL FACILITATION',
+    title: 'Our Facilitation & Travel Services Cover Every Need',
     description:
-      'Hospital-adjacent stays, airport transfers, local commutes, recovery support, and physician-approved leisure after recovery.',
+      'Visa guidance, airport reception, recovery-friendly accommodation, local transport, and leisure excursions arranged only after medical clearance.',
   };
 
   return (
     <MedicalLayout>
       <Helmet>
         <title>Medical Travel Assistance | {cms.brand.name}</title>
+        <meta
+          name="description"
+          content="Near-hospital stays, medical visa guidance, airport pickup, local transfers, recovery care, and cleared sightseeing for medical travelers in India."
+        />
       </Helmet>
 
-      <section className="med-section med-section--soft">
-        <div className="container">
-          <span className="med-eyebrow">{travelSupportBanner.eyebrow}</span>
-          <h1 className="med-title">{travelSupportBanner.title}</h1>
-          <p className="med-subtitle">{travelSupportBanner.description}</p>
+      <section className="med-page-hero">
+        <div className="container med-page-hero__row">
+          <div className="med-page-hero__copy">
+            <span className="med-eyebrow">{travelSupportBanner.eyebrow}</span>
+            <h1 className="med-title">{travelSupportBanner.title}</h1>
+            <p className="med-subtitle">{travelSupportBanner.description}</p>
+          </div>
+          <Link to="/medical/enquiry?mode=guided" className="med-btn med-btn--primary">
+            <span>Request Travel &amp; Care Facilitation</span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
 
-          <div className="med-photo-grid-4" style={{ marginTop: 30 }}>
-            {medicalTravelHighlights.map((item) => {
-              const media = resolveMedia(item.mediaId);
-              return (
-                <article key={item.id} className="med-card med-photo-card">
-                  <div className="med-photo-card__img">
-                    <SmartImage
-                      src={media.url}
-                      fallbackSrc={media.fallbackUrl}
-                      alt={media.alt}
-                      loading="lazy"
-                    />
-                    <span className="med-photo-card__badge">
-                      <DynamicIcon name={item.icon} size={16} />
-                    </span>
-                  </div>
-                  <div className="med-photo-card__body">
-                    <h2 style={{ fontSize: '1.04rem' }}>{item.title}</h2>
-                    <p>{item.description}</p>
-                  </div>
-                </article>
-              );
-            })}
+      <section className="med-section">
+        <div className="container">
+          <div className="med-grid-3">
+            {medicalTravelHighlights.map((item) => (
+              <article key={item.id} className="med-svc-card">
+                <div className="med-svc-card__circle">
+                  <TravelServiceIllustration id={item.id} />
+                </div>
+                <div className="med-svc-card__copy">
+                  <h2>{item.title}</h2>
+                  <p>{item.description}</p>
+                </div>
+              </article>
+            ))}
           </div>
 
-          <div
-            className="med-card"
-            style={{
-              marginTop: 28,
-              padding: 20,
-              background: '#e6f5f3',
-              borderColor: '#bde5e0',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: 16,
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, maxWidth: '68ch' }}>
-              <Info size={18} color="#1b8a82" style={{ flexShrink: 0, marginTop: 2 }} />
-              <p style={{ fontSize: '0.88rem', color: '#132238' }}>
-                <strong>Recovery-First Sightseeing Policy:</strong> Optional city exploration or
-                companion tours are scheduled around hospital recovery milestones and only
-                recommended when medically appropriate.
+          <div className="med-recovery-banner">
+            <div className="med-recovery-banner__text">
+              <Info size={20} color="#1b8a82" style={{ flexShrink: 0, marginTop: 2 }} />
+              <p>
+                <strong>Facilitation &amp; Recovery Policy:</strong> MedicureTour acts as a medical
+                tourism facilitator—not a hospital or physician. Sightseeing is offered strictly
+                after treating doctor clearance, and care facilitation with NABH-accredited
+                hospitals remains subject to verified accreditation and actual arrangements.
               </p>
             </div>
             <Link to="/medical/enquiry" className="med-btn med-btn--teal">
-              <span>Plan Medical + Travel</span>
-              <ArrowRight size={15} />
+              <span>Start Basic Enquiry</span>
+              <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
         </div>

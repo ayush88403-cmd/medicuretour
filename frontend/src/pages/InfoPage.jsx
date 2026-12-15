@@ -7,8 +7,8 @@ import './InfoPage.scss';
 const PAGE_COPY = {
   about: {
     eyebrow: 'ABOUT MEDICURETOUR',
-    title: 'Bridging World-Class Care and Seamless Indian Hospitality',
-    body: 'MedicureTour coordinates accredited clinical care and bespoke travel logistics across India for international patients, companions, and leisure travelers. Every itinerary, hospital appointment, accommodation, and transfer is structured for clarity, comfort, and peace of mind.',
+    title: 'Independent Medical Tourism Facilitation & India Travel Care',
+    body: 'MedicureTour is a medical tourism facilitation agency—not a hospital or healthcare provider. We facilitate access to suitable NABH-accredited Indian hospitals (subject to verified accreditation and actual arrangements), arrange specialist team review of privately shared records targeting 48-hour quotations, and organize end-to-end travel logistics across India.',
   },
   destinations: {
     eyebrow: 'DESTINATIONS IN INDIA',
@@ -37,6 +37,7 @@ export default function InfoPage({ pageKey, onOpenInquiry }) {
         <title>
           {content.title} | {cms.brand.name}
         </title>
+        <meta name="description" content={content.body.slice(0, 155)} />
       </Helmet>
 
       <div className="container info-page__inner">

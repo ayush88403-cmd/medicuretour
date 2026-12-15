@@ -19,6 +19,7 @@ export default function TravelDestinationDetailPage() {
         <title>
           {destination.city} | {cms.brand.name}
         </title>
+        <meta name="description" content={destination.description} />
       </Helmet>
 
       <section className="trv-section trv-section--warm">

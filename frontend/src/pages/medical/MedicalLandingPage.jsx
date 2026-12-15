@@ -1,31 +1,51 @@
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Clock, Compass, Info, Search, Stethoscope } from 'lucide-react';
+import {
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  Clock,
+  Compass,
+  Info,
+  Plus,
+  Search,
+  Stethoscope,
+} from 'lucide-react';
 import { useCms } from '@/context/CmsContext';
 import MedicalLayout from '@/layouts/MedicalLayout';
 import QuickMedicalEnquiryCard from '@/components/medical/QuickMedicalEnquiryCard';
 import DynamicIcon from '@/components/common/DynamicIcon';
 import SmartImage from '@/components/common/SmartImage';
+import {
+  SpecialityIllustration,
+  TravelServiceIllustration,
+  TreatmentIllustration,
+} from '@/components/medical/MedicalIllustrations';
 import './MedicalLandingPage.scss';
+import './MedicalCatalogPages.scss';
+
+const STEP_SERVICE_MAP = {
+  '01': 'med-assessment',
+  '02': 'med-pretravel',
+  '03': 'med-hospital',
+  '04': 'med-airport',
+  '05': 'med-recovery',
+};
 
 export default function MedicalLandingPage() {
   const { cms, resolveMedia } = useCms();
   const {
     landing,
-    patientServices,
     medicalTravelHighlights,
     processSteps,
   } = cms.medical.pageConfig;
 
   const heroMedia = resolveMedia(landing.heroMediaId);
-  const travelBgMedia = resolveMedia(landing.travelSupportBanner.backgroundMediaId);
   const vis = landing.sectionVisibility || {};
   const headings = landing.sectionHeadings || {};
 
   const publishedSpecialities = cms.medical.specialities.filter((s) => s.published);
   const publishedTreatments = cms.medical.treatments.filter((t) => t.published);
-  const publishedHospitals = cms.medical.hospitals.filter((h) => h.published);
-  const publishedDoctors = cms.medical.doctors.filter((d) => d.published).slice(0, 3);
 
   return (
     <MedicalLayout>
@@ -33,11 +53,11 @@ export default function MedicalLandingPage() {
         <title>Medical + Travel Logistics | {cms.brand.name}</title>
         <meta
           name="description"
-          content="Medical treatment with personalised care: explore Indian hospitals, doctors, treatments, waiting estimates, and coordinated patient travel."
+          content="MedicureTour is a medical tourism facilitator connecting patients with suitable NABH-accredited Indian hospitals, specialist team assessment, and complete travel logistics."
         />
       </Helmet>
 
-      {/* Rich Photographic Hero with Right-Side Enquiry Card */}
+      {/* Hero Banner with Right-Side Enquiry Card */}
       <section className="med-hero-banner">
         <div className="med-hero-banner__bg" aria-hidden="true">
           <SmartImage
@@ -65,12 +85,12 @@ export default function MedicalLandingPage() {
             </ul>
 
             <div className="med-hero-banner__ctas">
-              <Link to="/medical/hospitals" className="med-btn med-btn--primary">
-                <span>Browse Hospitals &amp; Treatments</span>
+              <Link to="/medical/specialities" className="med-btn med-btn--primary">
+                <span>Explore Specialities &amp; Treatments</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <Link to="/medical/enquiry?mode=guided" className="med-btn med-btn--teal">
-                <span>Help Me Find a Hospital</span>
+                <span>Start Basic Medical Enquiry</span>
               </Link>
             </div>
           </div>
@@ -85,7 +105,7 @@ export default function MedicalLandingPage() {
         </div>
       </section>
 
-      {/* Two Equally Prominent Patient Pathways */}
+      {/* Two Patient Pathways */}
       <section className="med-section med-section--soft">
         <div className="container">
           <div className="med-pathways">
@@ -99,23 +119,23 @@ export default function MedicalLandingPage() {
               <ul className="med-pathway-card__list">
                 <li>
                   <CheckCircle2 size={15} aria-hidden="true" />
-                  <span>Browse specialities &amp; treatments</span>
+                  <span>Browse clinical specialities &amp; care pathways</span>
                 </li>
                 <li>
                   <CheckCircle2 size={15} aria-hidden="true" />
-                  <span>Filter hospitals &amp; doctors by city or speciality</span>
+                  <span>Review indicative hospital stay &amp; recovery travel details</span>
                 </li>
                 <li>
                   <CheckCircle2 size={15} aria-hidden="true" />
-                  <span>View hospital-specific estimated waiting periods</span>
+                  <span>Send a basic enquiry with your treatment interest</span>
                 </li>
               </ul>
               <div className="med-pathway-card__actions">
-                <Link to="/medical/hospitals" className="med-btn med-btn--primary">
+                <Link to="/medical/specialities" className="med-btn med-btn--primary">
                   <span>{landing.pathwayOne.ctaLabel}</span>
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
-                <Link to="/medical/doctors" className="med-btn med-btn--outline">
+                <Link to="/medical/treatments" className="med-btn med-btn--outline">
                   <span>{landing.pathwayOne.secondaryLabel}</span>
                 </Link>
               </div>
@@ -131,15 +151,15 @@ export default function MedicalLandingPage() {
               <ul className="med-pathway-card__list">
                 <li>
                   <CheckCircle2 size={15} aria-hidden="true" />
-                  <span>Describe symptoms, condition &amp; optional medical history</span>
+                  <span>Submit basic contact &amp; condition overview via Web3Forms</span>
                 </li>
                 <li>
                   <CheckCircle2 size={15} aria-hidden="true" />
-                  <span>Upload scans &amp; reports to private encrypted storage</span>
+                  <span>Share medical records later through a separate secure channel</span>
                 </li>
                 <li>
                   <CheckCircle2 size={15} aria-hidden="true" />
-                  <span>Receive coordinator-curated hospital &amp; doctor options</span>
+                  <span>Specialist assessment targeting options &amp; quote within 48 hours</span>
                 </li>
               </ul>
               <p className="med-pathway-card__disclaimer">
@@ -152,7 +172,7 @@ export default function MedicalLandingPage() {
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
                 <Link to="/medical/process" className="med-btn med-btn--outline">
-                  <span>How Coordination Works</span>
+                  <span>How Facilitation Works</span>
                 </Link>
               </div>
             </article>
@@ -160,106 +180,100 @@ export default function MedicalLandingPage() {
         </div>
       </section>
 
-      {/* Image-Rich Patient Services */}
+      {/* Services Section — 3-Column Horizontal Light-Blue Symbol Cards */}
       {vis.services !== false && (
         <section className="med-section">
           <div className="container">
-            <div className="med-section-row">
-              <div>
-                <span className="med-eyebrow">{headings.servicesEyebrow}</span>
-                <h2 className="med-title">{headings.servicesTitle}</h2>
-                <p className="med-subtitle">{headings.servicesSubtitle}</p>
-              </div>
-              <Link to="/medical/travel-assistance" className="med-btn med-btn--outline">
-                <span>View All Support Services</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
+            <div className="med-centered-head">
+              <span className="med-eyebrow">{headings.servicesEyebrow}</span>
+              <h2 className="med-title">Our Services Cover Every Need</h2>
+              <p className="med-subtitle">{headings.servicesSubtitle}</p>
             </div>
 
-            <div className="med-photo-grid-4">
-              {patientServices.map((svc) => {
-                const media = resolveMedia(svc.mediaId);
-                return (
-                  <article key={svc.id} className="med-card med-photo-card">
-                    <div className="med-photo-card__img">
-                      <SmartImage
-                        src={media.url}
-                        fallbackSrc={media.fallbackUrl}
-                        alt={media.alt}
-                        loading="lazy"
-                      />
-                      <span className="med-photo-card__badge">
-                        <DynamicIcon name={svc.icon} size={16} />
-                      </span>
-                    </div>
-                    <div className="med-photo-card__body">
-                      <h3>{svc.title}</h3>
-                      <p>{svc.description}</p>
-                    </div>
-                  </article>
-                );
-              })}
+            <div className="med-grid-3">
+              {medicalTravelHighlights.map((svc) => (
+                <article key={svc.id} className="med-svc-card">
+                  <div className="med-svc-card__circle">
+                    <TravelServiceIllustration id={svc.id} />
+                  </div>
+                  <div className="med-svc-card__copy">
+                    <h3>{svc.title}</h3>
+                    <p>{svc.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div
+              style={{
+                marginTop: 28,
+                display: 'flex',
+                justifyContent: 'center',
+                gap: 12,
+                flexWrap: 'wrap',
+              }}
+            >
+              <Link to="/medical/enquiry?mode=guided" className="med-btn med-btn--primary">
+                <span>Start Basic Enquiry</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+              <Link to="/medical/travel-assistance" className="med-btn med-btn--outline">
+                <span>View All Travel Services</span>
+              </Link>
             </div>
           </div>
         </section>
       )}
 
-      {/* Specialities With Genuine Clinical Imagery */}
+      {/* Multi-Specialty Section — 3-Column Horizontal White Symbol Cards + Red Plus */}
       {vis.specialities !== false && (
         <section className="med-section med-section--soft">
           <div className="container">
-            <div className="med-section-row">
-              <div>
-                <span className="med-eyebrow">CLINICAL SPECIALITIES</span>
-                <h2 className="med-title">Explore by Medical Speciality</h2>
-                <p className="med-subtitle">
-                  Start with a medical department to explore relevant treatments, associated
-                  hospitals, waiting estimates, and specialists.
-                </p>
-              </div>
-              <Link to="/medical/specialities" className="med-btn med-btn--outline">
-                <span>All Specialities</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
+            <div className="med-centered-head">
+              <span className="med-eyebrow">MULTI-SPECIALTY FOCUS</span>
+              <h2 className="med-title">Explore by Medical Speciality</h2>
+              <p className="med-subtitle">
+                Start with a clinical speciality to explore care pathways and specialist
+                facilitation across suitable NABH-accredited hospitals.
+              </p>
             </div>
 
-            <div className="med-spec-grid">
-              {publishedSpecialities.map((spec) => {
-                const media = resolveMedia(spec.mediaId);
-                return (
-                  <Link
-                    key={spec.id}
-                    to={`/medical/specialities/${spec.slug}`}
-                    className="med-card med-spec-photo-card"
-                  >
-                    <div className="med-spec-photo-card__media">
-                      <SmartImage
-                        src={media.url}
-                        fallbackSrc={media.fallbackUrl}
-                        alt={media.alt}
-                        loading="lazy"
-                      />
-                      <div className="med-spec-photo-card__icon">
-                        <DynamicIcon name={spec.icon} size={20} />
-                      </div>
-                    </div>
-                    <div className="med-spec-photo-card__body">
-                      <span className="med-spec-card__area">{spec.bodyArea}</span>
-                      <h3>{spec.name}</h3>
-                      <p>{spec.summary}</p>
-                      <span className="med-spec-card__link">
-                        Explore treatments &amp; hospitals <ArrowRight size={14} />
-                      </span>
-                    </div>
-                  </Link>
-                );
-              })}
+            <div className="med-grid-3">
+              {publishedSpecialities.map((spec) => (
+                <Link
+                  key={spec.id}
+                  to={`/medical/specialities/${spec.slug}`}
+                  className="med-spec-v2-card"
+                  aria-label={`Explore ${spec.name}`}
+                >
+                  <span className="med-spec-v2-card__plus" aria-hidden="true">
+                    <Plus size={14} strokeWidth={2.8} />
+                  </span>
+
+                  <div className="med-spec-v2-card__art">
+                    <SpecialityIllustration slug={spec.slug} />
+                  </div>
+
+                  <div className="med-spec-v2-card__body">
+                    <span className="med-spec-v2-card__area">{spec.bodyArea}</span>
+                    <h3>{spec.name}</h3>
+                    <p>{spec.summary}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            <div style={{ marginTop: 26, textAlign: 'center' }}>
+              <Link to="/medical/specialities" className="med-btn med-btn--outline">
+                <span>All Medical Specialities</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </section>
       )}
 
-      {/* Treatments Showcase */}
+      {/* Treatments Section — Clean Symbol Cards */}
       {vis.treatments !== false && (
         <section className="med-section">
           <div className="container">
@@ -275,51 +289,39 @@ export default function MedicalLandingPage() {
               </Link>
             </div>
 
-            <div className="med-photo-grid-4">
+            <div className="med-grid-3">
               {publishedTreatments.map((treatment) => {
-                const media = resolveMedia(treatment.mediaId);
                 const spec = cms.medical.specialities.find(
                   (s) => s.id === treatment.specialityId
                 );
-                const waits = cms.medical.waitingPeriods.filter(
-                  (w) => w.treatmentId === treatment.id && w.published
-                );
                 return (
-                  <article key={treatment.id} className="med-card med-photo-card">
-                    <div className="med-photo-card__img">
-                      <SmartImage
-                        src={media.url}
-                        fallbackSrc={media.fallbackUrl}
-                        alt={media.alt}
-                        loading="lazy"
-                      />
-                    </div>
-                    <div className="med-photo-card__body">
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
+                  <article key={treatment.id} className="med-treat-card">
+                    <div className="med-treat-card__top">
+                      <div className="med-treat-card__art">
+                        <TreatmentIllustration slug={treatment.slug} />
+                      </div>
+                      <div className="med-treat-card__body">
                         {spec && <span className="med-badge">{spec.name}</span>}
+                        <h3>{treatment.name}</h3>
+                        <p>{treatment.shortInfo}</p>
                       </div>
-                      <h3>{treatment.name}</h3>
-                      <p>{treatment.shortInfo}</p>
-                      {waits[0] && (
-                        <div className="med-mini-wait">
-                          <Clock size={12} />
-                          <span>{waits[0].estimatedWait}</span>
-                        </div>
-                      )}
-                      <div className="med-photo-card__actions">
-                        <Link
-                          to={`/medical/treatments/${treatment.slug}`}
-                          className="med-btn med-btn--outline"
-                        >
-                          Details
-                        </Link>
-                        <Link
-                          to={`/medical/enquiry?treatmentId=${treatment.id}&specialityId=${treatment.specialityId}`}
-                          className="med-btn med-btn--primary"
-                        >
-                          Enquire
-                        </Link>
-                      </div>
+                    </div>
+
+                    <div className="med-treat-card__actions">
+                      <Link
+                        to={`/medical/treatments/${treatment.slug}`}
+                        className="med-btn med-btn--outline"
+                      >
+                        Details <ArrowRight size={14} aria-hidden="true" />
+                      </Link>
+                      <Link
+                        to={`/medical/enquiry?treatmentId=${encodeURIComponent(
+                          treatment.name
+                        )}&specialityId=${encodeURIComponent(spec ? spec.name : '')}`}
+                        className="med-btn med-btn--primary"
+                      >
+                        Enquire
+                      </Link>
                     </div>
                   </article>
                 );
@@ -329,187 +331,98 @@ export default function MedicalLandingPage() {
         </section>
       )}
 
-      {/* Visual Step-by-Step Patient Journey */}
+      {/* How Do We Work? — Circular Light-Blue Symbol Steps */}
       {vis.howItWorks !== false && (
-        <section className="med-section med-section--muted">
+        <section className="med-section med-section--soft">
           <div className="container">
-            <div className="med-section-row">
-              <div>
-                <span className="med-eyebrow">{headings.journeyEyebrow}</span>
-                <h2 className="med-title">{headings.journeyTitle}</h2>
-                <p className="med-subtitle">{headings.journeySubtitle}</p>
-              </div>
-              <Link to="/medical/process" className="med-btn med-btn--outline">
-                <span>Full Process Guide</span>
+            <div className="med-centered-head">
+              <span className="med-eyebrow">{headings.journeyEyebrow}</span>
+              <h2 className="med-title">How Do We Work?</h2>
+              <p className="med-subtitle">{headings.journeySubtitle}</p>
+            </div>
+
+            <div className="med-steps-symbol-grid">
+              {processSteps.map((st) => (
+                <article key={st.step} className="med-step-symbol-card">
+                  <div className="med-step-symbol-card__badge">
+                    <TravelServiceIllustration id={STEP_SERVICE_MAP[st.step] || 'med-assessment'} />
+                    <span className="med-step-symbol-card__num">{st.step}</span>
+                  </div>
+                  <h3>{st.title}</h3>
+                  <p>{st.description}</p>
+                </article>
+              ))}
+            </div>
+
+            <div style={{ marginTop: 26, textAlign: 'center' }}>
+              <Link to="/medical/process" className="med-btn med-btn--primary">
+                <span>View Full Process Guide</span>
+                <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
-
-            <div className="med-journey-grid">
-              {processSteps.map((st) => {
-                const media = resolveMedia(st.mediaId);
-                return (
-                  <article key={st.step} className="med-card med-journey-card">
-                    <div className="med-journey-card__img">
-                      <SmartImage
-                        src={media.url}
-                        fallbackSrc={media.fallbackUrl}
-                        alt={media.alt}
-                        loading="lazy"
-                      />
-                      <span className="med-journey-card__num">{st.step}</span>
-                    </div>
-                    <div className="med-journey-card__body">
-                      <h3>{st.title}</h3>
-                      <p>{st.description}</p>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
           </div>
         </section>
       )}
 
-      {/* Hospital Network */}
-      {vis.hospitals !== false && (
+      {/* NABH Facilitation & Specialist Team Overview */}
+      {vis.facilitationOverview !== false && (
         <section className="med-section">
           <div className="container">
             <div className="med-section-row">
               <div>
-                <span className="med-eyebrow">HOSPITAL NETWORK</span>
-                <h2 className="med-title">Explore Hospitals &amp; Waiting Estimates</h2>
+                <span className="med-eyebrow">ACCREDITED CARE FACILITATION</span>
+                <h2 className="med-title">
+                  Facilitating Access to NABH-Accredited Care Across India
+                </h2>
                 <p className="med-subtitle">
-                  Each hospital profile displays facilities, associated specialists, and
-                  hospital-specific estimated waiting periods published by our agency.
+                  MedicureTour acts strictly as an independent medical tourism facilitator—not a
+                  hospital or physician. We do not display unapproved hospital or doctor profiles.
                 </p>
               </div>
-              <Link to="/medical/hospitals" className="med-btn med-btn--primary">
-                <span>Search All Hospitals</span>
+              <Link to="/medical/enquiry?mode=guided" className="med-btn med-btn--primary">
+                <span>Start Basic Enquiry</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
 
             <div className="med-hosp-grid">
-              {publishedHospitals.map((hospital) => {
-                const media = resolveMedia(hospital.mediaId);
-                const waits = cms.medical.waitingPeriods.filter(
-                  (w) => w.hospitalId === hospital.id && w.published
-                );
-                return (
-                  <article key={hospital.id} className="med-card med-hosp-card">
-                    <div className="med-hosp-card__media">
-                      <SmartImage
-                        src={media.url}
-                        fallbackSrc={media.fallbackUrl}
-                        alt={media.alt}
-                        isPlaceholder={media.isPlaceholder}
-                        placeholderBadge={media.isPlaceholder ? 'Illustrative Facility Photo' : ''}
-                      />
-                    </div>
-                    <div className="med-hosp-card__body">
-                      {hospital.isSampleData && (
-                        <span className="med-badge med-badge--sample">Sample Development Profile</span>
-                      )}
-                      <h3>{hospital.name}</h3>
-                      <p className="med-hosp-card__loc">{hospital.location}</p>
-                      <p className="med-hosp-card__overview">{hospital.overview}</p>
-
-                      {waits[0] && (
-                        <div className="med-wait-box">
-                          <div className="med-wait-box__label">
-                            <Clock size={12} style={{ display: 'inline', marginRight: 4 }} />
-                            Sample Waiting Estimate
-                          </div>
-                          <div className="med-wait-box__value">{waits[0].estimatedWait}</div>
-                        </div>
-                      )}
-
-                      <div className="med-hosp-card__actions">
-                        <Link
-                          to={`/medical/hospitals/${hospital.slug}`}
-                          className="med-btn med-btn--outline"
-                        >
-                          View Hospital
-                        </Link>
-                        <Link
-                          to={`/medical/enquiry?hospitalId=${hospital.id}`}
-                          className="med-btn med-btn--primary"
-                        >
-                          Enquire
-                        </Link>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Doctors Preview */}
-      {vis.doctors !== false && (
-        <section className="med-section med-section--soft">
-          <div className="container">
-            <div className="med-section-row">
-              <div>
-                <span className="med-eyebrow">SPECIALIST NETWORK</span>
-                <h2 className="med-title">Consultants &amp; Medical Teams</h2>
-                <p className="med-subtitle">
-                  Doctor profiles link directly to hospital affiliations and treatments. Sample
-                  profiles await verified client-supplied physician photography and credentials.
+              <article className="med-card med-hosp-card" style={{ padding: 24 }}>
+                <span className="med-badge">FACILITATION SCOPE</span>
+                <h3 style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 10 }}>
+                  <Building2 size={18} color="#0e5a9e" />
+                  <span>NABH-Accredited Hospitals</span>
+                </h3>
+                <p style={{ marginTop: 8, color: '#43556b', fontSize: '0.92rem' }}>
+                  We aim to facilitate care exclusively with suitable NABH-accredited Indian
+                  hospitals, subject to verified accreditation and actual hospital arrangements for
+                  your case.
                 </p>
-              </div>
-              <Link to="/medical/doctors" className="med-btn med-btn--outline">
-                <span>All Doctors</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-            </div>
+              </article>
 
-            <div className="med-hosp-grid">
-              {publishedDoctors.map((doctor) => {
-                const media = resolveMedia(doctor.mediaId);
-                const spec = cms.medical.specialities.find((s) => s.id === doctor.specialityId);
-                const hosp = cms.medical.hospitals.find((h) => h.id === doctor.hospitalId);
-                return (
-                  <article key={doctor.id} className="med-card med-hosp-card">
-                    <div className="med-hosp-card__media" style={{ height: 220 }}>
-                      <SmartImage
-                        src={media.url}
-                        fallbackSrc={media.fallbackUrl}
-                        alt={media.alt}
-                        isPlaceholder={media.isPlaceholder}
-                        placeholderBadge={media.isPlaceholder ? 'Awaiting Verified Doctor Photo' : ''}
-                      />
-                    </div>
-                    <div className="med-hosp-card__body">
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                        {spec && <span className="med-badge">{spec.name}</span>}
-                        {doctor.isSampleData && (
-                          <span className="med-badge med-badge--sample">Sample Profile</span>
-                        )}
-                      </div>
-                      <h3>{doctor.name}</h3>
-                      <p className="med-hosp-card__loc">{hosp ? hosp.name : doctor.location}</p>
-                      <p className="med-hosp-card__overview">{doctor.qualifications}</p>
-                      <div className="med-hosp-card__actions">
-                        <Link
-                          to={`/medical/doctors/${doctor.slug}`}
-                          className="med-btn med-btn--outline"
-                        >
-                          View Profile
-                        </Link>
-                        <Link
-                          to={`/medical/enquiry?doctorId=${doctor.id}&hospitalId=${doctor.hospitalId}`}
-                          className="med-btn med-btn--primary"
-                        >
-                          Enquire
-                        </Link>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
+              <article className="med-card med-hosp-card" style={{ padding: 24 }}>
+                <span className="med-badge med-badge--teal">SPECIALIST TEAM REVIEW</span>
+                <h3 style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 10 }}>
+                  <Stethoscope size={18} color="#1b8a82" />
+                  <span>Doctor Team Record Evaluation</span>
+                </h3>
+                <p style={{ marginTop: 8, color: '#43556b', fontSize: '0.92rem' }}>
+                  After our coordinator reaches out via WhatsApp, email, or phone, your reports are
+                  shared via a separate secure channel for review by a specialist medical team.
+                </p>
+              </article>
+
+              <article className="med-card med-hosp-card" style={{ padding: 24 }}>
+                <span className="med-badge">TURNAROUND TARGET</span>
+                <h3 style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 10 }}>
+                  <Clock size={18} color="#0e5a9e" />
+                  <span>48-Hour Quotation Target</span>
+                </h3>
+                <p style={{ marginTop: 8, color: '#43556b', fontSize: '0.92rem' }}>
+                  We target providing treatment pathway options and a transparent quotation within
+                  48 hours once all required medical records are received, subject to specialist
+                  availability.
+                </p>
+              </article>
             </div>
           </div>
         </section>
@@ -517,18 +430,8 @@ export default function MedicalLandingPage() {
 
       {/* Connected Travel & Recovery Support */}
       {vis.travelSupport !== false && (
-        <section className="med-section med-travel-banner">
-          <div className="med-travel-banner__bg" aria-hidden="true">
-            <SmartImage
-              src={travelBgMedia.url}
-              fallbackSrc={travelBgMedia.fallbackUrl}
-              alt={travelBgMedia.alt}
-              loading="lazy"
-            />
-            <div className="med-travel-banner__scrim" />
-          </div>
-
-          <div className="container" style={{ position: 'relative', zIndex: 1 }}>
+        <section className="med-section med-section--soft" style={{ borderTop: '1px solid #dce5ef' }}>
+          <div className="container">
             <div className="med-section-row">
               <div>
                 <span className="med-eyebrow">{landing.travelSupportBanner.eyebrow}</span>
@@ -542,7 +445,7 @@ export default function MedicalLandingPage() {
             </div>
 
             <div className="med-travel-strip">
-              {medicalTravelHighlights.map((item) => (
+              {medicalTravelHighlights.slice(0, 4).map((item) => (
                 <div key={item.id} className="med-travel-strip__item">
                   <div className="med-travel-strip__icon">
                     <DynamicIcon name={item.icon} size={20} />

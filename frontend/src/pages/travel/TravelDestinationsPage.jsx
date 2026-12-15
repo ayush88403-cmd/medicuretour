@@ -12,6 +12,10 @@ export default function TravelDestinationsPage() {
     <TravelLayout>
       <Helmet>
         <title>Indian Destinations | {cms.brand.name}</title>
+        <meta
+          name="description"
+          content="Explore Indian travel destinations supported by MedicureTour: New Delhi, Agra, Jaipur, Udaipur, Kerala Backwaters, and Mumbai."
+        />
       </Helmet>
 
       <section className="trv-section">

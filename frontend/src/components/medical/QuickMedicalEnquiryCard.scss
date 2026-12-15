@@ -108,6 +108,25 @@
     color: #dc2626;
   }
 
+  &__privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 0.74rem;
+    line-height: 1.45;
+    color: $med-ink-secondary;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 10px;
+
+    svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: $med-teal;
+    }
+  }
+
   &__submit {
     width: 100%;
     margin-top: 2px;

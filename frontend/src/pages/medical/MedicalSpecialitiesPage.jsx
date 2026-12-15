@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Plus, ShieldCheck } from 'lucide-react';
 import { useCms } from '@/context/CmsContext';
 import MedicalLayout from '@/layouts/MedicalLayout';
-import DynamicIcon from '@/components/common/DynamicIcon';
-import SmartImage from '@/components/common/SmartImage';
+import { SpecialityIllustration } from '@/components/medical/MedicalIllustrations';
+import './MedicalCatalogPages.scss';
 
 export default function MedicalSpecialitiesPage() {
-  const { cms, resolveMedia } = useCms();
+  const { cms } = useCms();
   const [search, setSearch] = useState('');
 
   const specialities = cms.medical.specialities.filter((spec) => {
@@ -26,18 +26,33 @@ export default function MedicalSpecialitiesPage() {
     <MedicalLayout>
       <Helmet>
         <title>Medical Specialities | {cms.brand.name}</title>
+        <meta
+          name="description"
+          content="Explore medical specialities facilitated by MedicureTour with access to suitable NABH-accredited Indian hospitals subject to verification."
+        />
       </Helmet>
+
+      <section className="med-page-hero">
+        <div className="container med-page-hero__row">
+          <div className="med-page-hero__copy">
+            <span className="med-eyebrow">MULTI-SPECIALTY FACILITATION</span>
+            <h1 className="med-title">Medical Specialities in India</h1>
+            <p className="med-subtitle">
+              Browse clinical specialities to explore care pathways and request specialist team
+              facilitation across suitable NABH-accredited hospitals (subject to verified
+              accreditation and arrangements).
+            </p>
+          </div>
+          <Link to="/medical/enquiry?mode=guided" className="med-btn med-btn--teal">
+            <span>Request Specialist Assessment</span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
 
       <section className="med-section">
         <div className="container">
-          <span className="med-eyebrow">SPECIALITY DIRECTORY</span>
-          <h1 className="med-title">Medical Specialities in India</h1>
-          <p className="med-subtitle">
-            Browse clinical specialities to explore associated treatments, partner hospitals,
-            consultants, and agency-published waiting estimates.
-          </p>
-
-          <div className="med-filter-bar" style={{ marginTop: 26 }}>
+          <div className="med-filter-bar">
             <input
               type="search"
               placeholder="Search specialities or body area (e.g. Cardiology, Knee, Spine)..."
@@ -45,55 +60,56 @@ export default function MedicalSpecialitiesPage() {
               onChange={(e) => setSearch(e.target.value)}
               aria-label="Search medical specialities"
             />
-            <Link to="/medical/enquiry?mode=guided" className="med-btn med-btn--teal">
-              Unsure? Ask Our Coordinator
+            <Link to="/medical/treatments" className="med-btn med-btn--outline">
+              Browse Treatments
             </Link>
           </div>
 
           {specialities.length === 0 ? (
-            <p className="med-subtitle">No specialities matched &ldquo;{search}&rdquo;.</p>
+            <div className="med-card" style={{ padding: 28, textAlign: 'center' }}>
+              <p className="med-subtitle" style={{ marginInline: 'auto' }}>
+                No specialities matched &ldquo;{search}&rdquo;.
+              </p>
+            </div>
           ) : (
-            <div className="med-spec-grid">
-              {specialities.map((spec) => {
-                const media = resolveMedia(spec.mediaId);
-                const treatmentCount = cms.medical.treatments.filter(
-                  (t) => t.specialityId === spec.id && t.published
-                ).length;
-                const hospitalCount = cms.medical.hospitals.filter(
-                  (h) => h.specialityIds.includes(spec.id) && h.published
-                ).length;
+            <div className="med-grid-3">
+              {specialities.map((spec) => (
+                <Link
+                  key={spec.id}
+                  to={`/medical/specialities/${spec.slug}`}
+                  className="med-spec-v2-card"
+                  aria-label={`Explore ${spec.name}`}
+                >
+                  <span className="med-spec-v2-card__plus" aria-hidden="true">
+                    <Plus size={14} strokeWidth={2.8} />
+                  </span>
 
-                return (
-                  <Link
-                    key={spec.id}
-                    to={`/medical/specialities/${spec.slug}`}
-                    className="med-card med-spec-photo-card"
-                  >
-                    <div className="med-spec-photo-card__media">
-                      <SmartImage
-                        src={media.url}
-                        fallbackSrc={media.fallbackUrl}
-                        alt={media.alt}
-                        loading="lazy"
-                      />
-                      <div className="med-spec-photo-card__icon">
-                        <DynamicIcon name={spec.icon} size={20} />
-                      </div>
-                    </div>
-                    <div className="med-spec-photo-card__body">
-                      <span className="med-spec-card__area">{spec.bodyArea}</span>
-                      <h3>{spec.name}</h3>
-                      <p>{spec.description}</p>
-                      <span className="med-spec-card__link">
-                        {treatmentCount} treatments · {hospitalCount} hospitals{' '}
-                        <ArrowRight size={14} />
-                      </span>
-                    </div>
-                  </Link>
-                );
-              })}
+                  <div className="med-spec-v2-card__art">
+                    <SpecialityIllustration slug={spec.slug} />
+                  </div>
+
+                  <div className="med-spec-v2-card__body">
+                    <span className="med-spec-v2-card__area">{spec.bodyArea}</span>
+                    <h2>{spec.name}</h2>
+                    <p>{spec.summary}</p>
+                  </div>
+                </Link>
+              ))}
             </div>
           )}
+
+          <div className="med-facilitator-note">
+            <p>
+              <ShieldCheck size={16} color="#1b8a82" style={{ display: 'inline', marginRight: 7, verticalAlign: 'text-bottom' }} />
+              <strong>Independent Facilitation:</strong> MedicureTour is not a hospital or doctor.
+              Once your basic enquiry is submitted, our specialist doctor team reviews separately
+              shared records targeting a quotation within 48 hours (subject to required records and
+              specialist availability).
+            </p>
+            <Link to="/medical/process" className="med-btn med-btn--outline">
+              How We Work
+            </Link>
+          </div>
         </div>
       </section>
     </MedicalLayout>

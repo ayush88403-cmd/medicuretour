@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react';
 import { useCms } from '@/context/CmsContext';
 import MedicalLayout from '@/layouts/MedicalLayout';
 import DynamicIcon from '@/components/common/DynamicIcon';
@@ -15,12 +15,6 @@ export default function MedicalSpecialityDetailPage() {
   const treatments = cms.medical.treatments.filter(
     (t) => t.specialityId === speciality.id && t.published
   );
-  const hospitals = cms.medical.hospitals.filter(
-    (h) => h.specialityIds.includes(speciality.id) && h.published
-  );
-  const doctors = cms.medical.doctors.filter(
-    (d) => d.specialityId === speciality.id && d.published
-  );
 
   return (
     <MedicalLayout>
@@ -28,13 +22,22 @@ export default function MedicalSpecialityDetailPage() {
         <title>
           {speciality.name} | {cms.brand.name}
         </title>
+        <meta name="description" content={speciality.summary} />
       </Helmet>
 
       <section className="med-section med-section--soft">
         <div className="container">
           <Link
             to="/medical/specialities"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 16, fontSize: '0.86rem', color: '#0e5a9e', fontWeight: 600 }}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              marginBottom: 16,
+              fontSize: '0.86rem',
+              color: '#0e5a9e',
+              fontWeight: 600,
+            }}
           >
             <ArrowLeft size={15} /> All Specialities
           </Link>
@@ -51,14 +54,14 @@ export default function MedicalSpecialityDetailPage() {
 
           <div style={{ marginTop: 22, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
             <Link
-              to={`/medical/enquiry?specialityId=${speciality.id}`}
+              to={`/medical/enquiry?specialityId=${encodeURIComponent(speciality.name)}`}
               className="med-btn med-btn--primary"
             >
               <span>Enquire About {speciality.name}</span>
               <ArrowRight size={15} />
             </Link>
             <Link to="/medical/enquiry?mode=guided" className="med-btn med-btn--outline">
-              Ask Coordinator for Guidance
+              Request Specialist Assessment
             </Link>
           </div>
         </div>
@@ -66,72 +69,55 @@ export default function MedicalSpecialityDetailPage() {
 
       <section className="med-section">
         <div className="container">
-          <span className="med-eyebrow">AVAILABLE TREATMENTS</span>
+          <span className="med-eyebrow">CARE PATHWAYS</span>
           <h2 className="med-title" style={{ fontSize: '1.65rem', marginBottom: 20 }}>
             Treatments Under {speciality.name}
           </h2>
 
-          <div className="med-spec-grid">
-            {treatments.map((treatment) => {
-              const waitCount = cms.medical.waitingPeriods.filter(
-                (w) => w.treatmentId === treatment.id && w.published
-              ).length;
-              return (
+          {treatments.length === 0 ? (
+            <div className="med-card" style={{ padding: 24 }}>
+              <p style={{ color: '#43556b', fontSize: '0.94rem' }}>
+                Submit a basic enquiry for {speciality.name}. Our team will follow up via WhatsApp,
+                email, or phone to arrange secure sharing of your records for specialist assessment
+                targeting a 48-hour quotation turnaround (subject to required records and specialist
+                availability).
+              </p>
+            </div>
+          ) : (
+            <div className="med-spec-grid">
+              {treatments.map((treatment) => (
                 <article key={treatment.id} className="med-card med-spec-card">
-                  {treatment.isSampleData && (
-                    <span className="med-badge med-badge--sample">Sample Treatment Entry</span>
-                  )}
                   <h3>{treatment.name}</h3>
                   <p>{treatment.shortInfo}</p>
-                  <p style={{ fontSize: '0.8rem', color: '#1b8a82', fontWeight: 600 }}>
-                    <Clock size={13} style={{ display: 'inline', marginRight: 4 }} />
-                    {waitCount} hospital waiting estimate(s) published
-                  </p>
                   <Link
                     to={`/medical/treatments/${treatment.slug}`}
                     className="med-spec-card__link"
                   >
-                    View hospitals &amp; waiting periods <ArrowRight size={14} />
+                    View care pathway &amp; process <ArrowRight size={14} />
                   </Link>
                 </article>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
       <section className="med-section med-section--soft">
         <div className="container">
-          <h2 className="med-title" style={{ fontSize: '1.65rem', marginBottom: 20 }}>
-            Associated Hospitals &amp; Specialists
-          </h2>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: 18 }}>
-            {hospitals.map((hospital) => (
-              <div key={hospital.id} className="med-card" style={{ padding: 20 }}>
-                <span className="med-badge">Hospital</span>
-                <h3 style={{ marginTop: 8, fontSize: '1.05rem' }}>{hospital.name}</h3>
-                <p style={{ fontSize: '0.84rem', color: '#43556b', margin: '6px 0 14px' }}>
-                  {hospital.location}
-                </p>
-                <Link to={`/medical/hospitals/${hospital.slug}`} className="med-btn med-btn--outline">
-                  View Hospital Profile
-                </Link>
-              </div>
-            ))}
-
-            {doctors.map((doctor) => (
-              <div key={doctor.id} className="med-card" style={{ padding: 20 }}>
-                <span className="med-badge med-badge--teal">Specialist</span>
-                <h3 style={{ marginTop: 8, fontSize: '1.05rem' }}>{doctor.name}</h3>
-                <p style={{ fontSize: '0.84rem', color: '#43556b', margin: '6px 0 14px' }}>
-                  {doctor.location}
-                </p>
-                <Link to={`/medical/doctors/${doctor.slug}`} className="med-btn med-btn--outline">
-                  View Doctor Profile
-                </Link>
-              </div>
-            ))}
+          <div className="med-card" style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <ShieldCheck size={20} color="#1b8a82" />
+              <h2 style={{ fontSize: '1.25rem' }}>
+                NABH-Accredited Facilitation &amp; 48-Hour Specialist Evaluation
+              </h2>
+            </div>
+            <p style={{ fontSize: '0.92rem', color: '#43556b', maxWidth: '72ch' }}>
+              MedicureTour is a medical tourism facilitator, not a hospital or physician. Following
+              your basic enquiry, our coordinators contact you privately to arrange secure sharing
+              of your medical records for assessment by a specialist team targeting a quotation within
+              48 hours across suitable NABH-accredited hospital options (subject to verification,
+              required records, and specialist availability).
+            </p>
           </div>
         </div>
       </section>

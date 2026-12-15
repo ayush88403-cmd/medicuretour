@@ -127,18 +127,18 @@ export const MEDIA_DEFAULTS = [
   },
   {
     id: 'media-med-corridor',
-    title: 'Hospital Campus Interior (Generic Illustrative)',
+    title: 'Hospital Campus Interior',
     folder: 'medical-facilities',
     url: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1200&q=85',
     mobileUrl:
       'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80',
     fallbackUrl:
       'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=85',
-    alt: 'Modern hospital corridor (generic illustrative placeholder awaiting hospital-approved media)',
+    alt: 'Modern hospital corridor interior (illustrative healthcare stock photograph)',
     attribution: 'Unsplash Stock Photography',
     license: 'Unsplash License',
-    isPlaceholder: true,
-    assignedTo: ['medical.hospitals.corridor'],
+    isPlaceholder: false,
+    assignedTo: ['medical.travel.local'],
   },
   {
     id: 'media-med-airport-visa',
@@ -157,63 +157,33 @@ export const MEDIA_DEFAULTS = [
   },
   {
     id: 'media-panel-hospital',
-    title: 'Modern Hospital Exterior (Generic Illustrative)',
+    title: 'Modern Hospital Exterior',
     folder: 'medical-facilities',
     url: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&q=85',
     mobileUrl:
       'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=800&q=80',
     fallbackUrl:
       'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=85',
-    alt: 'Modern hospital architectural exterior (generic illustrative stock photograph)',
+    alt: 'Modern hospital architectural exterior (illustrative stock photograph)',
     attribution: 'Unsplash Stock Photography',
     license: 'Unsplash License',
-    isPlaceholder: true,
-    assignedTo: ['home.servicePillars.medical', 'medical.hospitals.sample-delhi'],
+    isPlaceholder: false,
+    assignedTo: ['home.servicePillars.medical'],
   },
   {
     id: 'media-medical-interior',
-    title: 'Clinical Corridor & Reception (Generic Illustrative)',
+    title: 'Clinical Corridor & Reception',
     folder: 'medical-facilities',
     url: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=85',
     mobileUrl:
       'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80',
     fallbackUrl:
       'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1400&q=85',
-    alt: 'Modern clinical interior (generic placeholder awaiting hospital-approved media)',
+    alt: 'Modern clinical reception and corridor interior (illustrative stock photograph)',
     attribution: 'Unsplash Stock Photography',
     license: 'Unsplash License',
-    isPlaceholder: true,
-    assignedTo: ['medical.hospitals.banner', 'medical.process.banner'],
-  },
-  {
-    id: 'media-doctor-placeholder-a',
-    title: 'Generic Medical Consultation Visual',
-    folder: 'doctors',
-    url: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80',
-    mobileUrl:
-      'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80',
-    fallbackUrl:
-      'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80',
-    alt: 'Generic illustrative medical professional portrait (awaiting verified doctor photograph)',
-    attribution: 'Unsplash Stock Photography',
-    license: 'Unsplash License',
-    isPlaceholder: true,
-    assignedTo: ['doctors.placeholder.a'],
-  },
-  {
-    id: 'media-doctor-placeholder-b',
-    title: 'Generic Specialist Visual',
-    folder: 'doctors',
-    url: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=800&q=80',
-    mobileUrl:
-      'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=600&q=80',
-    fallbackUrl:
-      'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80',
-    alt: 'Generic illustrative specialist portrait (awaiting verified doctor photograph)',
-    attribution: 'Unsplash Stock Photography',
-    license: 'Unsplash License',
-    isPlaceholder: true,
-    assignedTo: ['doctors.placeholder.b'],
+    isPlaceholder: false,
+    assignedTo: ['medical.process.banner'],
   },
   {
     id: 'media-travel-jaipur',

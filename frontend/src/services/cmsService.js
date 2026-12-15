@@ -1,74 +1,10 @@
 import { apiClient } from './apiClient';
 import { CMS_DEFAULTS } from '@/data/cmsDefaults';
+import { submitToWeb3Forms } from './web3formsService';
 
+// Preserved for dormant Phase 4/5 paymentService imports without triggering public API calls
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').trim();
 export const HAS_REMOTE_API = Boolean(API_BASE);
-
-function asId(val) {
-  if (!val) return '';
-  return typeof val === 'object' && val._id ? String(val._id) : String(val);
-}
-
-function asIdArray(arr) {
-  return Array.isArray(arr) ? arr.map(asId).filter(Boolean) : [];
-}
-
-export function normalizeCatalogPayload(data = {}) {
-  const med = data.medical || {};
-  const trv = data.travel || {};
-
-  return {
-    medical: {
-      specialities: (med.specialities || []).map((s) => ({
-        ...s,
-        id: s.id || asId(s._id),
-      })),
-      treatments: (med.treatments || []).map((t) => ({
-        ...t,
-        id: t.id || asId(t._id),
-        specialityId: asId(t.specialityId),
-        hospitalIds: asIdArray(t.hospitalIds),
-        doctorIds: asIdArray(t.doctorIds),
-      })),
-      hospitals: (med.hospitals || []).map((h) => ({
-        ...h,
-        id: h.id || asId(h._id),
-        facilities: Array.isArray(h.facilities) ? h.facilities : [],
-        galleryMediaIds:
-          Array.isArray(h.galleryMediaIds) && h.galleryMediaIds.length > 0
-            ? h.galleryMediaIds
-            : [h.mediaId || 'media-panel-hospital'],
-        specialityIds: asIdArray(h.specialityIds),
-        treatmentIds: asIdArray(h.treatmentIds),
-      })),
-      doctors: (med.doctors || []).map((d) => ({
-        ...d,
-        id: d.id || asId(d._id),
-        specialityId: asId(d.specialityId),
-        hospitalId: asId(d.hospitalId),
-        treatmentIds: asIdArray(d.treatmentIds),
-      })),
-      waitingPeriods: (med.waitingPeriods || []).map((w) => ({
-        ...w,
-        id: w.id || asId(w._id),
-        hospitalId: asId(w.hospitalId),
-        treatmentId: asId(w.treatmentId),
-      })),
-    },
-    travel: {
-      destinations: (trv.destinations || []).map((dest) => ({
-        ...dest,
-        id: dest.id || asId(dest._id),
-        experiences: Array.isArray(dest.experiences) ? dest.experiences : [],
-      })),
-      travelPackages: (trv.travelPackages || []).map((pkg) => ({
-        ...pkg,
-        id: pkg.id || asId(pkg._id),
-        highlights: Array.isArray(pkg.highlights) ? pkg.highlights : [],
-      })),
-    },
-  };
-}
 
 export function setAuthToken(token) {
   if (token) {
@@ -78,32 +14,8 @@ export function setAuthToken(token) {
   }
 }
 
-export async function fetchCatalogBootstrap() {
-  if (!HAS_REMOTE_API) {
-    throw new Error('Backend API URL (VITE_API_BASE_URL) is not configured.');
-  }
-
-  const { data } = await apiClient.get('/api/v1/cms/bootstrap');
-  return normalizeCatalogPayload(data);
-}
-
 export async function fetchHomepageContent() {
-  if (!HAS_REMOTE_API) {
-    return CMS_DEFAULTS;
-  }
-
-  const normalized = await fetchCatalogBootstrap();
-  return {
-    ...CMS_DEFAULTS,
-    medical: {
-      ...CMS_DEFAULTS.medical,
-      ...normalized.medical,
-    },
-    travel: {
-      ...CMS_DEFAULTS.travel,
-      ...normalized.travel,
-    },
-  };
+  return CMS_DEFAULTS;
 }
 
 export async function fetchServiceTrackBySlug(slug) {
@@ -113,79 +25,77 @@ export async function fetchServiceTrackBySlug(slug) {
   );
 }
 
-export async function loginCoordinator(credentials) {
-  if (!HAS_REMOTE_API) {
-    throw new Error('Backend API URL (VITE_API_BASE_URL) is not configured.');
-  }
-
-  const { data } = await apiClient.post('/api/v1/auth/login', credentials);
-  const accessToken = data.accessToken || data.token;
-  if (accessToken) {
-    setAuthToken(accessToken);
-  }
-  return data;
-}
-
-export async function refreshCoordinatorToken() {
-  if (!HAS_REMOTE_API) {
-    throw new Error('Backend API URL (VITE_API_BASE_URL) is not configured.');
-  }
-
-  const { data } = await apiClient.post('/api/v1/auth/refresh');
-  const accessToken = data.accessToken || data.token;
-  if (accessToken) {
-    setAuthToken(accessToken);
-  }
-  return data;
-}
-
-export async function logoutCoordinator() {
-  if (HAS_REMOTE_API) {
-    await apiClient.post('/api/v1/auth/logout');
-  }
-  setAuthToken(null);
-}
-
 export async function submitInquiry(payload) {
-  if (!HAS_REMOTE_API) {
-    throw new Error(
-      'Unable to submit enquiry: Backend API URL (VITE_API_BASE_URL) is not configured.'
-    );
-  }
-
-  const { data } = await apiClient.post('/api/v1/inquiries', payload);
-  if (!data?.referenceId) {
-    throw new Error('Server did not return a valid enquiry reference ID.');
-  }
-  return data;
+  return submitToWeb3Forms({
+    prefix: 'MT',
+    subject: `MedicureTour General Enquiry — ${payload.serviceType || 'Assistance'}`,
+    fromName: payload.fullName,
+    email: payload.email,
+    fields: {
+      full_name: payload.fullName,
+      email: payload.email,
+      country: payload.country,
+      phone_whatsapp: payload.phone,
+      service_track: payload.serviceType,
+      requirements_notes: payload.notes,
+      reports_note: 'Basic enquiry only; medical reports shared separately if required.',
+    },
+  });
 }
 
-export async function submitMedicalEnquiry(formDataPayload) {
-  if (!HAS_REMOTE_API) {
-    throw new Error(
-      'Unable to submit medical enquiry: Backend API URL (VITE_API_BASE_URL) is not configured.'
-    );
-  }
+export async function submitMedicalEnquiry(rawPayload) {
+  const values =
+    typeof FormData !== 'undefined' && rawPayload instanceof FormData
+      ? Object.fromEntries(
+          Array.from(rawPayload.entries()).filter(([, val]) => !(val instanceof File))
+        )
+      : { ...(rawPayload || {}) };
 
-  const { data } = await apiClient.post('/api/v1/medical-enquiries', formDataPayload, {
-    headers: { 'Content-Type': 'multipart/form-data' },
+  return submitToWeb3Forms({
+    prefix: 'MED',
+    subject: `MedicureTour Medical Facilitation Enquiry (${values.pathway || 'general'})`,
+    fromName: values.patientName,
+    email: values.email,
+    botcheck: Boolean(values.botcheck),
+    fields: {
+      pathway: values.pathway || 'guided',
+      patient_name: values.patientName,
+      email: values.email,
+      country: values.country,
+      city: values.city,
+      phone_whatsapp: values.phone,
+      speciality_interest: values.specialityId,
+      treatment_interest: values.treatmentId,
+      body_area: values.bodyArea,
+      preferred_city_india: values.preferredLocation,
+      approx_budget: values.budgetRange,
+      medical_summary: values.problemSummary,
+      travel_needs: values.travelNeeds,
+      reports_channel:
+        'Patient informed that medical reports will be shared later via a separate secure channel.',
+    },
   });
-  if (!data?.referenceId) {
-    throw new Error('Server did not return a valid medical enquiry reference ID.');
-  }
-  return data;
 }
 
 export async function submitTravelEnquiry(payload) {
-  if (!HAS_REMOTE_API) {
-    throw new Error(
-      'Unable to submit travel enquiry: Backend API URL (VITE_API_BASE_URL) is not configured.'
-    );
-  }
-
-  const { data } = await apiClient.post('/api/v1/travel-enquiries', payload);
-  if (!data?.referenceId) {
-    throw new Error('Server did not return a valid travel enquiry reference ID.');
-  }
-  return data;
+  return submitToWeb3Forms({
+    prefix: 'TRV',
+    subject: `MedicureTour India Travel Enquiry — ${payload.destination || 'India'}`,
+    fromName: payload.travelerName,
+    email: payload.email,
+    botcheck: Boolean(payload.botcheck),
+    fields: {
+      traveler_name: payload.travelerName,
+      email: payload.email,
+      phone_whatsapp: payload.phone,
+      destination: payload.destination,
+      arrival_date: payload.arrivalDate,
+      departure_date: payload.departureDate,
+      travelers_count: payload.travelersCount,
+      accommodation_preference: payload.accommodationPreference,
+      transport_needs: payload.transportNeeds,
+      sightseeing_interests: payload.sightseeingInterests,
+      estimated_budget: payload.budget,
+    },
+  });
 }

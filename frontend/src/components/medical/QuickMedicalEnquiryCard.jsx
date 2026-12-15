@@ -2,19 +2,10 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import { ArrowRight, CheckCircle2, Info } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Info, Lock } from 'lucide-react';
 import { submitMedicalEnquiry } from '@/services/cmsService';
+import { quickMedicalEnquirySchema } from '@/utils/formSchemas';
 import './QuickMedicalEnquiryCard.scss';
-
-const quickEnquirySchema = z.object({
-  patientName: z.string().min(2, 'Enter patient name'),
-  email: z.string().email('Enter a valid email address'),
-  country: z.string().min(2, 'Enter country'),
-  city: z.string().min(2, 'Enter city'),
-  phone: z.string().min(6, 'Enter valid phone / WhatsApp'),
-  problemSummary: z.string().min(8, 'Describe your medical concern or treatment need'),
-});
 
 export default function QuickMedicalEnquiryCard({
   heading = 'Get a Personalised Treatment & Travel Plan',
@@ -31,7 +22,7 @@ export default function QuickMedicalEnquiryCard({
     reset,
     formState: { errors, isSubmitting },
   } = useForm({
-    resolver: zodResolver(quickEnquirySchema),
+    resolver: zodResolver(quickMedicalEnquirySchema),
     defaultValues: {
       patientName: '',
       email: '',
@@ -39,20 +30,18 @@ export default function QuickMedicalEnquiryCard({
       city: '',
       phone: '',
       problemSummary: '',
+      botcheck: false,
     },
   });
 
   const onSubmit = async (values) => {
     setSubmitErr('');
     try {
-      const fd = new FormData();
-      Object.entries({
+      const res = await submitMedicalEnquiry({
         ...values,
         pathway,
         preferredLocation: values.city,
-      }).forEach(([k, v]) => fd.append(k, String(v)));
-
-      const res = await submitMedicalEnquiry(fd);
+      });
       setSubmittedRef(res.referenceId);
       reset();
     } catch (err) {
@@ -65,10 +54,10 @@ export default function QuickMedicalEnquiryCard({
       {submittedRef ? (
         <div className="quick-med-card__success">
           <CheckCircle2 size={38} color="#1b8a82" />
-          <h3>Enquiry Logged ({submittedRef})</h3>
+          <h3>Enquiry Delivered ({submittedRef})</h3>
           <p>
-            Our medical coordination desk will review your request and follow up with suitable
-            hospital and specialist options.
+            Our team will contact you via WhatsApp, email, or phone to discuss next steps and
+            arrange a separate secure channel if medical reports are needed.
           </p>
           <div className="quick-med-card__success-actions">
             <button
@@ -78,8 +67,8 @@ export default function QuickMedicalEnquiryCard({
             >
               New Enquiry
             </button>
-            <Link to="/medical/enquiry?mode=guided" className="med-btn med-btn--primary">
-              Attach Medical Reports
+            <Link to="/medical/process" className="med-btn med-btn--primary">
+              48h Assessment Process
             </Link>
           </div>
         </div>
@@ -96,18 +85,26 @@ export default function QuickMedicalEnquiryCard({
               className={pathway === 'guided' ? 'is-active' : ''}
               onClick={() => setPathway('guided')}
             >
-              Need Hospital Guidance
+              Specialist Guidance
             </button>
             <button
               type="button"
               className={pathway === 'known' ? 'is-active' : ''}
               onClick={() => setPathway('known')}
             >
-              Know My Treatment
+              Specific Treatment
             </button>
           </div>
 
           <form className="quick-med-card__form" onSubmit={handleSubmit(onSubmit)} noValidate>
+            <input
+              type="checkbox"
+              tabIndex={-1}
+              autoComplete="off"
+              className="sr-only-honeypot"
+              aria-hidden="true"
+              {...register('botcheck')}
+            />
             <div className="quick-med-card__field">
               <label htmlFor="qm-name">Patient Name *</label>
               <input
@@ -165,14 +162,22 @@ export default function QuickMedicalEnquiryCard({
             </div>
 
             <div className="quick-med-card__field">
-              <label htmlFor="qm-problem">Medical Problem or Treatment Needed *</label>
+              <label htmlFor="qm-problem">General Enquiry / Area of Interest *</label>
               <textarea
                 id="qm-problem"
                 rows={3}
-                placeholder="Briefly describe symptoms, diagnosis, or desired treatment..."
+                placeholder="Share your general treatment area, preferred Indian cities, or travel dates..."
                 {...register('problemSummary')}
               />
               {errors.problemSummary && <span>{errors.problemSummary.message}</span>}
+            </div>
+
+            <div className="quick-med-card__privacy">
+              <Lock size={13} aria-hidden="true" />
+              <span>
+                Do not submit medical reports, prescriptions, identity documents or sensitive
+                medical information through this form.
+              </span>
             </div>
 
             {submitErr && <p className="quick-med-card__err">{submitErr}</p>}
@@ -189,8 +194,8 @@ export default function QuickMedicalEnquiryCard({
             <div className="quick-med-card__footer">
               <Info size={13} aria-hidden="true" />
               <span>
-                Need to upload scans or select a specific hospital?{' '}
-                <Link to={`/medical/enquiry?mode=${pathway}`}>Open full enquiry form</Link>
+                Want to specify a medical speciality or travel preferences?{' '}
+                <Link to={`/medical/enquiry?mode=${pathway}`}>Open detailed enquiry form</Link>
               </span>
             </div>
           </form>

@@ -68,6 +68,15 @@ img {
   border: 0;
 }
 
+.sr-only-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 :focus-visible {
   outline: 2px solid $color-gold;
   outline-offset: 3px;

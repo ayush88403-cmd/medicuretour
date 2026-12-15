@@ -14,7 +14,7 @@ const TRAVEL_NAV = [
 ];
 
 export default function TravelLayout({ children }) {
-  const { cms, catalogLoading, catalogError, refreshCatalog } = useCms();
+  const { cms } = useCms();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -84,24 +84,7 @@ export default function TravelLayout({ children }) {
         )}
       </header>
 
-      <main className="travel-main">
-        {catalogLoading && (
-          <div className="trv-api-status trv-api-status--loading" role="status">
-            <div className="container">Syncing India travel catalog from server...</div>
-          </div>
-        )}
-        {!catalogLoading && catalogError && (
-          <div className="trv-api-status trv-api-status--error" role="alert">
-            <div className="container trv-api-status__row">
-              <span>Live travel catalog unavailable ({catalogError}). Showing local sample reference records.</span>
-              <button type="button" onClick={refreshCatalog}>
-                Retry
-              </button>
-            </div>
-          </div>
-        )}
-        {children}
-      </main>
+      <main className="travel-main">{children}</main>
 
       <footer className="travel-footer">
         <div className="container travel-footer__grid">
@@ -133,6 +116,11 @@ export default function TravelLayout({ children }) {
         </div>
         <div className="container travel-footer__bottom">
           <p>&copy; {new Date().getFullYear()} {cms.brand.name} Travel Logistics.</p>
+          <nav className="travel-footer__legal" aria-label="Legal & Compliance Links">
+            <Link to="/privacy-policy">Privacy Policy</Link>
+            <Link to="/terms">Terms of Facilitation</Link>
+            <Link to="/medical-disclaimer">Medical Disclaimer</Link>
+          </nav>
         </div>
       </footer>
     </div>

@@ -1,10 +1,12 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import ErrorBoundary from '@/components/common/ErrorBoundary';
+import WhatsAppFloat from '@/components/common/WhatsAppFloat';
 import HomeLayout from '@/layouts/HomeLayout';
 import Home from '@/pages/Home';
 
 const InfoPage = lazy(() => import('@/pages/InfoPage'));
+const LegalPage = lazy(() => import('@/pages/LegalPage'));
 
 // Medical + Travel Logistics Pages (Light Clinical Theme)
 const MedicalLandingPage = lazy(() => import('@/pages/medical/MedicalLandingPage'));
@@ -16,10 +18,6 @@ const MedicalTreatmentsPage = lazy(() => import('@/pages/medical/MedicalTreatmen
 const MedicalTreatmentDetailPage = lazy(() =>
   import('@/pages/medical/MedicalTreatmentDetailPage')
 );
-const MedicalHospitalsPage = lazy(() => import('@/pages/medical/MedicalHospitalsPage'));
-const MedicalHospitalDetailPage = lazy(() => import('@/pages/medical/MedicalHospitalDetailPage'));
-const MedicalDoctorsPage = lazy(() => import('@/pages/medical/MedicalDoctorsPage'));
-const MedicalDoctorDetailPage = lazy(() => import('@/pages/medical/MedicalDoctorDetailPage'));
 const MedicalEnquiryPage = lazy(() => import('@/pages/medical/MedicalEnquiryPage'));
 const MedicalProcessPage = lazy(() => import('@/pages/medical/MedicalProcessPage'));
 const MedicalTravelAssistancePage = lazy(() =>
@@ -35,10 +33,21 @@ const TravelDestinationDetailPage = lazy(() =>
 const QuotationPaymentPage = lazy(() => import('@/pages/payment/QuotationPaymentPage'));
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const id = hash.replace('#', '');
+      const timer = setTimeout(() => {
+        const target = document.getElementById(id);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 60);
+      return () => clearTimeout(timer);
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
+    return undefined;
+  }, [pathname, hash]);
   return null;
 }
 
@@ -117,10 +126,22 @@ export default function AppRoutes() {
             <Route path="/medical/specialities/:slug" element={<MedicalSpecialityDetailPage />} />
             <Route path="/medical/treatments" element={<MedicalTreatmentsPage />} />
             <Route path="/medical/treatments/:slug" element={<MedicalTreatmentDetailPage />} />
-            <Route path="/medical/hospitals" element={<MedicalHospitalsPage />} />
-            <Route path="/medical/hospitals/:slug" element={<MedicalHospitalDetailPage />} />
-            <Route path="/medical/doctors" element={<MedicalDoctorsPage />} />
-            <Route path="/medical/doctors/:slug" element={<MedicalDoctorDetailPage />} />
+            <Route
+              path="/medical/hospitals"
+              element={<Navigate to="/services/medical-travel-logistics" replace />}
+            />
+            <Route
+              path="/medical/hospitals/:slug"
+              element={<Navigate to="/services/medical-travel-logistics" replace />}
+            />
+            <Route
+              path="/medical/doctors"
+              element={<Navigate to="/services/medical-travel-logistics" replace />}
+            />
+            <Route
+              path="/medical/doctors/:slug"
+              element={<Navigate to="/services/medical-travel-logistics" replace />}
+            />
             <Route path="/medical/enquiry" element={<MedicalEnquiryPage />} />
             <Route path="/medical/process" element={<MedicalProcessPage />} />
             <Route path="/medical/travel-assistance" element={<MedicalTravelAssistancePage />} />
@@ -130,12 +151,18 @@ export default function AppRoutes() {
             <Route path="/travel/destinations" element={<TravelDestinationsPage />} />
             <Route path="/travel/destinations/:slug" element={<TravelDestinationDetailPage />} />
 
+            {/* Legal & Compliance Pages */}
+            <Route path="/privacy-policy" element={<LegalPage docKey="privacy" />} />
+            <Route path="/terms" element={<LegalPage docKey="terms" />} />
+            <Route path="/medical-disclaimer" element={<LegalPage docKey="disclaimer" />} />
+
             {/* Quotation Payment Checkout */}
             <Route path="/payment" element={<QuotationPaymentPage />} />
 
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
+        <WhatsAppFloat />
       </ErrorBoundary>
     </>
   );
